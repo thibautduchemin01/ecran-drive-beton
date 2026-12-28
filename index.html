@@ -329,8 +329,15 @@ canal.onmessage = ({ data }) => {
 $('bPlein').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 $('bPhotos').onclick = rouvrirDossier;
 addEventListener('dblclick', () => $('bPlein').click());
-let tSouris; const bouge = () => { if (apercu) return; document.body.classList.add('souris'); clearTimeout(tSouris); tSouris = setTimeout(() => document.body.classList.remove('souris'), 4000); };
-addEventListener('mousemove', bouge); addEventListener('keydown', bouge); addEventListener('touchstart', bouge);
+/* Boutons et curseur : visibles quand la souris bouge, cachés dès qu'elle sort ou après 5 s sans bouger.
+   Le navigateur envoie parfois de faux « mousemove » quand la page change sous une souris immobile :
+   on compare donc la position. */
+let tSouris, posSouris = '';
+const cacher = () => { clearTimeout(tSouris); document.body.classList.remove('souris'); };
+const montrerOutils = () => { if (apercu) return; document.body.classList.add('souris'); clearTimeout(tSouris); tSouris = setTimeout(cacher, 5000); };
+addEventListener('mousemove', e => { const p = e.screenX + ',' + e.screenY; if (p === posSouris) return; posSouris = p; montrerOutils(); });
+addEventListener('keydown', montrerOutils); addEventListener('touchstart', montrerOutils);
+document.documentElement.addEventListener('mouseleave', cacher); addEventListener('blur', cacher);
 let tTaille; addEventListener('resize', () => { clearTimeout(tTaille); tTaille = setTimeout(() => { jour = ''; tic(); }, 200); });
 
 /* Empêche l'ordinateur d'éteindre l'écran */
