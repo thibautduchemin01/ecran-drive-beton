@@ -9,7 +9,7 @@ const DEFAUTS = {
   themesOff: [],
   infosMaison: true,
   dureeActu: 14,               // secondes
-  motsMasques: 'meurtre, viol, tué, cadavre, agression, suicide, féminicide, homicide, attentat, pédo',
+  motsMasques: 'meurtre, viol, tué, cadavre, agression, suicide, féminicide, homicide, attentat, pédo, morts, mortel, la mort, le corps, défunt, frappe, missile, raciste, disparition',
   legendePhoto: false,
   messages: [],                // {id, titre, texte, debut, fin, plein}
   veille: false, veilleDebut: '19:30', veilleFin: '06:30'

@@ -234,7 +234,7 @@ function preparerFil() {
   const bloque = t => { const n = ' ' + normal(t).replace(/[^a-z0-9]+/g, ' ') + ' '; return masques.some(m => n.includes(' ' + m)); };
   const parSource = {};
   for (const a of actus?.articles || []) {
-    if (R.themesOff.includes(a.theme) || (a.date && Date.now() - a.date > 7 * 864e5) || bloque(a.titre + ' ' + (a.resume || ''))) continue;
+    if (R.themesOff.includes(a.theme) || (a.date && Date.now() - a.date > 14 * 864e5) || bloque(a.titre + ' ' + (a.resume || ''))) continue;
     (parSource[a.source] ??= []).push(a);
   }
   const listes = Object.values(parSource).map(l => l.sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 6)), news = [];

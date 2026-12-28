@@ -5,8 +5,8 @@
 # Mettre un # devant une ligne pour couper une source.
 # L'état de chaque source (nombre d'articles ou erreur) s'affiche dans la régie.
 
-BTP | Le Moniteur | https://www.lemoniteur.fr/arc/outboundfeeds/rss/
-Local | actu.fr Caen | https://actu.fr/normandie/caen_14118/rss.xml
+BTP | ACPresse | https://www.acpresse.fr/feed/
+BTP | Batirama | https://www.batirama.com/rss.xml
 Local | France 3 Normandie | https://france3-regions.franceinfo.fr/normandie/calvados/rss
 France | franceinfo | https://www.franceinfo.fr/titres.rss
 France | Vie publique | https://www.vie-publique.fr/actualites-feeds.xml
