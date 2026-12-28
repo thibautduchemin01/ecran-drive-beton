@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Écran Drive Béton</title>
+<link rel="icon" href="icone.svg"><link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Rubik;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/rubik@6.0.0/files/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900}
+:root{--beton:#E3E2DE;--beton2:#CFCDC7;--encre:#232323;--orange:#F4791F;--jaune:#F9BE2B;--bleu:#155FCB;--blanc:#fff;--rouge:#C92A1E;--r:.8rem;--g:3.4rem}
+/* 1rem = 10 px sur un écran 1920 x 1080 : tout suit la taille de l'écran */
+html{font-size:min(calc(100vw/192),calc(100vh/108))}
+*{box-sizing:border-box;margin:0}
+body{height:100vh;overflow:hidden;background:var(--beton);color:var(--encre);font-family:Rubik,system-ui,sans-serif;font-size:2.6rem;line-height:1.3;cursor:none}
+body.souris{cursor:auto}
+.mur{height:100vh;padding:2.4rem 3.6rem 3.6rem;display:grid;gap:var(--g) 2rem;grid-template-columns:minmax(0,1.32fr) minmax(0,.62fr) minmax(0,.62fr);grid-template-rows:9.4rem minmax(0,1fr) 17.4rem 27.4rem;grid-template-areas:"tete tete tete" "photo meteo meteo" "photo saint ferie" "humour actu actu"}
+
+header{grid-area:tete;display:flex;align-items:center;gap:3.4rem}
+.logo{height:10.4rem;display:flex;align-items:center}
+.logo img{height:100%;display:block}
+.logo b{font-weight:900;font-size:4.6rem;letter-spacing:-.02em;color:var(--orange)}
+.date{font-weight:700;font-size:4.6rem;letter-spacing:-.015em;flex:1}
+.heure{font-weight:800;font-size:9.4rem;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+
+/* Un bloc = un « légo béton » : les plots dépassent sur la rangée du dessus */
+.bloc{position:relative;border-radius:var(--r);padding:2.8rem 3.4rem;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--c);color:var(--t)}
+.bloc::before{content:"";position:absolute;left:1rem;right:1rem;top:-1.7rem;height:1.8rem;
+ -webkit-mask:linear-gradient(90deg,transparent 2.4rem,#000 2.4rem 9rem,transparent 9rem) left/11.4rem 100%;mask:linear-gradient(90deg,transparent 2.4rem,#000 2.4rem 9rem,transparent 9rem) left/11.4rem 100%;-webkit-mask-repeat:round;mask-repeat:round;background-color:var(--p)}
+.titre{font-weight:600;font-size:2.4rem;line-height:1.2}
+.ajuste{flex:1;min-height:0;overflow:hidden}
+
+.photo{grid-area:photo;--c:#8E8B84;--p:#8E8B84;--t:#fff;padding:1.4rem;overflow:visible}
+.cadre{position:relative;flex:1;min-height:0;border-radius:.3rem;overflow:hidden;background:#77746D}
+.cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cadre.entiere .fond{filter:blur(3rem) brightness(.7);transform:scale(1.2)}
+.cadre.entiere .nette{object-fit:contain}
+.cadre figcaption{position:absolute;left:0;bottom:0;background:var(--encre);color:#fff;font-weight:500;font-size:2.4rem;padding:1rem 2rem;border-top-right-radius:var(--r)}
+.vide{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:6rem;gap:2rem;font-size:3rem}
+.vide b{font-size:5rem;font-weight:800;line-height:1.1}
+.annonce{position:absolute;inset:0;background:var(--rouge);color:#fff;padding:6rem;display:flex;flex-direction:column;gap:2.4rem;z-index:2}
+.annonce h2{font-size:7.6rem;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.annonce .ajuste{font-size:4.4rem;line-height:1.3;white-space:pre-line}
+
+.meteo{grid-area:meteo;padding:2.4rem 3.4rem 1.8rem;--c:var(--bleu);--p:#0F4CA6;--t:#fff}
+.maintenant{display:flex;align-items:center;gap:2rem}
+.maintenant svg{width:14rem;height:14rem;margin:.3rem 0 -1.6rem -1.4rem;flex:none}
+.temp{font-size:11rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ciel{flex:1;font-size:2.4rem}.ciel b{display:block;font-size:3.6rem;font-weight:700;line-height:1.1;margin-bottom:.4rem}
+.jours{display:grid;gap:.2rem 1.2rem;grid-template-columns:repeat(3,auto);text-align:center;font-size:2.2rem;flex:none}
+.jours svg{width:4.8rem;height:4.8rem;display:block;margin:auto}
+.jours b{font-weight:700;font-size:2.5rem}
+.coulage{margin-top:auto}
+.coulage .titre{font-size:3rem;font-weight:700}
+.coulage .conseil{font-size:2.3rem;margin-top:.2rem;min-height:3rem}
+.heures{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.6rem;margin-top:1rem}
+.heures div{text-align:center;font-size:2rem;font-weight:500;font-variant-numeric:tabular-nums}
+.heures i{display:block;height:3.2rem;border-radius:.4rem;margin-bottom:.4rem;background:#fff}
+.heures .n1 i{background:var(--jaune)}
+.heures .n2 i{background:none;border:.35rem solid #fff;opacity:.75}
+.heures .passe{opacity:.35}
+.cle{display:flex;gap:2.4rem;font-size:1.8rem;margin-top:.7rem}
+.cle span{display:flex;align-items:center;gap:.8rem}.cle i{width:2.2rem;height:1.5rem;border-radius:.3rem;background:#fff}
+.cle .n1 i{background:var(--jaune)}.cle .n2 i{background:none;border:.3rem solid #fff}
+.cle em{margin-left:auto;font-style:normal;font-size:1.4rem;align-self:end}
+
+.saint,.ferie{padding:2.2rem 3.4rem 2rem}
+.saint{grid-area:saint;--c:var(--jaune);--p:#D99B0D;--t:var(--encre)}
+.ferie{grid-area:ferie;--c:var(--encre);--p:#3E3D3B;--t:#fff}
+.grand{font-weight:800;font-size:5.4rem;line-height:1.05;letter-spacing:-.02em;margin-top:.8rem;overflow-wrap:anywhere}
+.petit{font-size:2.2rem;margin-top:auto}
+
+.humour{grid-area:humour;--c:var(--orange);--p:#C9600F;--t:var(--encre)}
+.humour .ajuste{font-size:4.4rem;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin-top:1.2rem;text-wrap:pretty}
+.chute{display:block;margin-top:1.4rem;font-weight:800;transition:opacity .35s}
+.suspense .chute{opacity:0}
+
+.actu{grid-area:actu;--c:var(--blanc);--p:#fff;--t:var(--encre)}
+.actu .ajuste{font-size:4rem;margin-top:1.2rem}
+.actu h2{font-size:1em;font-weight:700;line-height:1.16;letter-spacing:-.012em;text-wrap:pretty}
+.actu p{font-size:.62em;line-height:1.35;margin-top:.5em;white-space:pre-line}
+.actu.message{--c:var(--rouge);--p:#9C1E14;--t:#fff}.actu.maison{--c:var(--beton2);--p:#B5B2AA}
+.pas{display:flex;gap:.7rem;margin-top:1.4rem}.pas i{height:.6rem;flex:1;max-width:6rem;border-radius:.3rem;background:currentColor;opacity:.2}.pas i.ici{opacity:1}
+
+.veille{position:fixed;inset:0;background:#000;color:#6b6964;display:none;z-index:20}
+.veille span{position:absolute;font-size:12rem;font-weight:700;font-variant-numeric:tabular-nums}
+body.dort .veille{display:block}
+.outils{position:fixed;right:3.6rem;bottom:3.6rem;z-index:30;display:none;gap:1rem;font-size:16px}
+body.souris .outils{display:flex}
+.outils button,.outils a{font:600 16px Rubik,sans-serif;background:var(--encre);color:#fff;border:2px solid #fff;border-radius:8px;padding:12px 18px;text-decoration:none;cursor:pointer}
+.outils :focus-visible{outline:4px solid var(--bleu);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Écran vertical */
+@media (max-aspect-ratio:1/1){
+ html{font-size:min(calc(100vw/108),calc(100vh/192))}
+ .mur{grid-template-columns:1fr 1fr;grid-template-rows:9.4rem minmax(0,1fr) 42rem 18rem 28rem 32rem;grid-template-areas:"tete tete" "photo photo" "meteo meteo" "saint ferie" "humour humour" "actu actu"}
+ .date{font-size:3.6rem}.logo{height:8.6rem}header{gap:2.4rem}.heure{font-size:7.4rem}
+}
+@media (prefers-reduced-motion:reduce){.chute{transition:none}}
+</style>
+</head>
+<body>
+<main class="mur">
+  <header>
+    <div class="logo"><img src="logo.png" alt="Drive Béton" id="logo"></div>
+    <div class="date" id="date"></div>
+    <div class="heure" id="heure"></div>
+  </header>
+  <figure class="bloc photo"><div class="cadre" id="cadre"></div></figure>
+  <section class="bloc meteo" id="meteo"><div class="titre">Météo</div><p>Chargement…</p></section>
+  <section class="bloc saint"><div class="titre" id="saintTitre">Saint du jour</div><div class="grand" id="saintNom"></div><div class="petit" id="saintDemain"></div></section>
+  <section class="bloc ferie"><div class="titre">Prochain jour férié</div><div class="grand" id="ferieNom"></div><div class="petit" id="ferieQuand"></div></section>
+  <section class="bloc humour" id="humour"><div class="titre" id="humourTitre"></div><div class="ajuste" id="humourTexte"></div></section>
+  <section class="bloc actu" id="actu"><div class="titre" id="actuTitre"></div><div class="ajuste" id="actuTexte"></div><div class="pas" id="actuPas"></div></section>
+</main>
+<div class="veille" aria-hidden="true"><span id="veilleHeure"></span></div>
+<div class="outils">
+  <button id="bPhotos" hidden>Rouvrir le dossier photos</button>
+  <a href="regie.html" target="regie">Ouvrir la régie</a>
+  <button id="bPlein">Plein écran</button>
+</div>
+<script src="commun.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const apercu = new URLSearchParams(location.search).has('apercu');
+let R = lireReglages(), jour = '';
+const txt = (e, t) => { e.textContent = t; };
+const el = (n, t, c) => { const e = document.createElement(n); if (t != null) e.textContent = t; if (c) e.className = c; return e; };
+
+/* Réduit le texte jusqu'à ce qu'il tienne dans son bloc */
+function ajuster(e, plancher = .45) {
+  e.style.fontSize = '';
+  const base = parseFloat(getComputedStyle(e).fontSize); let k = 1;
+  const deborde = () => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1;
+  while (deborde() && k > plancher) { k -= .04; e.style.fontSize = base * k + 'px'; }
+}
+function ajusterLigne(e, max) { // nom long : on réduit sans dépasser la hauteur donnée (en rem)
+  e.style.fontSize = '';
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), base = parseFloat(getComputedStyle(e).fontSize); let k = 1;
+  while ((e.offsetHeight > max * rem || e.scrollWidth > e.clientWidth + 1) && k > .4) { k -= .04; e.style.fontSize = base * k + 'px'; }
+}
+
+/* Logo : logo.png s'il existe dans le dépôt, sinon celui du site drive-beton.fr, sinon le nom */
+const logos = ['https://www.drive-beton.fr/media/drive-beton/logo-drive-beton-720.png'];
+$('logo').onerror = function () { const s = logos.shift(); if (s) this.src = s; else this.replaceWith(el('b', 'Drive Béton')); };
+if ($('logo').complete && !$('logo').naturalWidth) $('logo').onerror();
+
+/* ---------- Horloge, date, veille ---------- */
+const fH = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' });
+const fJ = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+function enVeille(d) {
+  if (!R.veille || R.veilleDebut === R.veilleFin) return false;
+  const h = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  return R.veilleDebut < R.veilleFin ? h >= R.veilleDebut && h < R.veilleFin : h >= R.veilleDebut || h < R.veilleFin;
+}
+let minute = -1;
+function tic() {
+  const d = new Date();
+  if (d.getMinutes() !== minute) {
+    minute = d.getMinutes();
+    txt($('heure'), fH.format(d)); txt($('veilleHeure'), fH.format(d));
+    $('veilleHeure').style.left = 5 + Math.random() * 55 + '%'; $('veilleHeure').style.top = 10 + Math.random() * 65 + '%';
+    document.body.classList.toggle('dort', enVeille(d));
+    // Une fois par nuit, l'écran se recharge pour prendre les nouveautés déposées sur GitHub
+    if (!apercu && d.getHours() === 4 && minute === 10 && performance.now() > 36e5 && navigator.onLine) location.reload();
+  }
+  if (jourISO(d) !== jour) { jour = jourISO(d); nouveauJour(d); }
+}
+function nouveauJour(d) {
+  txt($('date'), majuscule(fJ.format(d).replace(/ 1 /, ' 1er ')));
+  const s = saintDe(d), t = saintDe(plusJours(d, 1));
+  txt($('saintTitre'), s.fete ? "Aujourd'hui" : 'Bonne fête aux'); txt($('saintNom'), s.nom); ajusterLigne($('saintNom'), 9);
+  txt($('saintDemain'), `Demain : ${t.nom}`);
+  const f = prochainFerie(d);
+  txt($('ferieNom'), f.nom); ajusterLigne($('ferieNom'), 9);
+  const quand = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(f.date).replace(/ 1 /, ' 1er ');
+  txt($('ferieQuand'), f.dans === 0 ? "C'est aujourd'hui" : f.dans === 1 ? 'Demain' : `${majuscule(quand)}, dans ${f.dans} jours`);
+  humour(); photo(); preparerFil();
+}
+
+/* ---------- Blague ou anecdote ---------- */
+let lignesHumour = null, tSuspense;
+async function humour() {
+  clearInterval(tSuspense);
+  try { lignesHumour ??= await lireLignes('contenu/anecdotes.txt'); } catch { setTimeout(humour, 6e4); return; }
+  const h = humourDuJour(lignesHumour, R), b = $('humourTexte');
+  txt($('humourTitre'), h.type === 'blague' ? 'La blague du jour' : 'Le saviez-vous ?');
+  b.replaceChildren(document.createTextNode(h.debut));
+  $('humour').classList.remove('suspense');
+  if (h.chute) {
+    b.append(el('span', h.chute, 'chute'));
+    // La question seule pendant 8 s, puis la chute pendant 40 s
+    const tour = () => { $('humour').classList.add('suspense'); setTimeout(() => $('humour').classList.remove('suspense'), 8000); };
+    if (!apercu) { tour(); tSuspense = setInterval(tour, 48000); }
+  }
+  ajuster(b);
+}
+
+/* ---------- Photo ---------- */
+let urlPhoto;
+async function photo(opt) {
+  const c = $('cadre'); let p = null;
+  try { p = await photoDuJour(opt); } catch (e) { console.warn(e); }
+  $('bPhotos').hidden = (await accesDossier().catch(() => 'aucun')) !== 'demander';
+  if (!p) {
+    const v = el('div', null, 'vide'); v.append(el('b', 'Ici, la photo du jour'), el('span', "Choisissez le dossier de photos dans la régie."));
+    c.replaceChildren(v); c.className = 'cadre'; return annonces();
+  }
+  const u = URL.createObjectURL(p.blob), im = new Image(); im.src = u; im.className = 'nette'; im.alt = '';
+  try { await im.decode(); } catch { return; }
+  const r = im.naturalWidth / im.naturalHeight, rc = c.clientWidth / c.clientHeight, entiere = Math.min(r / rc, rc / r) < .74;
+  const f = im.cloneNode(); f.className = 'fond';
+  c.replaceChildren(...(entiere ? [f, im] : [im])); c.classList.toggle('entiere', entiere);
+  const l = R.legendePhoto && legende(p.nom); if (l) c.append(el('figcaption', l));
+  if (urlPhoto) URL.revokeObjectURL(urlPhoto); urlPhoto = u;
+  annonces();
+}
+let iAnnonce = 0;
+function annonces() { // messages « en grand » : ils prennent la place de la photo
+  $('cadre').querySelector('.annonce')?.remove();
+  const m = messagesActifs(R).filter(x => x.plein); if (!m.length) return;
+  const x = m[iAnnonce % m.length], a = el('div', null, 'annonce'), t = el('div', x.texte, 'ajuste');
+  a.append(el('h2', x.titre), t); $('cadre').append(a); ajuster(t);
+}
+setInterval(() => { iAnnonce++; if (messagesActifs(R).filter(x => x.plein).length > 1) annonces(); }, 20000);
+
+/* ---------- Actualités, messages et infos maison ---------- */
+let actus = null, infos = null, fil = [], iFil = 0, tFil;
+const normal = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const ilya = d => { const m = Math.round((Date.now() - d) / 6e4); if (m < 60) return m < 2 ? "à l'instant" : `il y a ${m} min`; const h = Math.round(m / 60); if (h < 24) return `il y a ${h} h`; const j = Math.round(h / 24); return j === 1 ? 'hier' : `il y a ${j} jours`; };
+function preparerFil() {
+  const masques = R.motsMasques.split(',').map(m => normal(m.trim())).filter(Boolean);
+  const bloque = t => { const n = ' ' + normal(t).replace(/[^a-z0-9]+/g, ' ') + ' '; return masques.some(m => n.includes(' ' + m)); };
+  const parSource = {};
+  for (const a of actus?.articles || []) {
+    if (R.themesOff.includes(a.theme) || (a.date && Date.now() - a.date > 7 * 864e5) || bloque(a.titre + ' ' + (a.resume || ''))) continue;
+    (parSource[a.source] ??= []).push(a);
+  }
+  const listes = Object.values(parSource).map(l => l.sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 6)), news = [];
+  for (let i = 0; i < 6; i++) for (const l of listes) if (l[i]) news.push({ genre: '', titre: l[i].titre, texte: l[i].resume, entete: l[i].source, date: l[i].date });
+  const j = new Intl.DateTimeFormat('fr-FR', { weekday: 'long' }).format(new Date());
+  const maison = !R.infosMaison ? [] : (infos || []).map(l => l.split('|').map(x => x.trim()))
+    .filter(p => p.length > 1 && (!p[2] || p[2].toLowerCase().split(/\s*,\s*/).includes(j))).map(p => ({ genre: 'maison', titre: p[0], texte: p[1], entete: 'Chez Drive Béton' }));
+  const messages = messagesActifs(R).filter(m => !m.plein).map(m => ({ genre: 'message', titre: m.titre, texte: m.texte, entete: "Message de l'équipe" }));
+  fil = news.length ? [] : [...maison];
+  news.forEach((n, i) => { fil.push(n); if (i % 3 === 2 && maison.length) fil.push(maison[Math.floor(i / 3) % maison.length]); });
+  if (news.length && news.length < 3) fil.push(...maison);
+  if (messages.length) { const f = fil; fil = []; if (!f.length) fil = messages; f.forEach((x, i) => { if (i % 4 === 0) fil.push(messages[(i / 4) % messages.length]); fil.push(x); }); }
+  if (!fil.length) fil = [{ genre: '', titre: 'Pas encore d’actualités', texte: 'Elles arrivent avec la prochaine mise à jour.', entete: 'Actualités' }];
+  iFil %= fil.length; montrer();
+}
+function montrer() {
+  clearTimeout(tFil);
+  const a = fil[iFil];
+  $('actu').className = 'bloc actu ' + a.genre;
+  txt($('actuTitre'), a.date ? `${a.entete}, ${ilya(a.date)}` : a.entete);
+  const b = $('actuTexte'); b.replaceChildren(el('h2', a.titre)); if (a.texte && a.texte !== a.titre) b.append(el('p', a.texte));
+  ajuster(b, .62);
+  if (b.scrollHeight > b.clientHeight + 1 && !a.genre && b.children[1]) { b.children[1].remove(); ajuster(b); } // titre long : on laisse tomber le résumé
+  else ajuster(b);
+  const n = Math.min(8, fil.length); $('actuPas').replaceChildren(...Array.from({ length: n }, (_, i) => el('i', '', i === iFil % n ? 'ici' : '')));
+  tFil = setTimeout(() => { iFil = (iFil + 1) % fil.length; montrer(); }, Math.max(5, R.dureeActu) * 1000);
+}
+async function chargerActus() {
+  try { infos = await lireLignes('contenu/infos-maison.txt'); } catch {}
+  try { actus = await lireActus(); } catch (e) { console.warn(e); }
+  preparerFil();
+}
+
+/* ---------- Météo ---------- */
+async function meteo() {
+  let m; const z = $('meteo'), centrale = R.centrale;
+  try { m = await lireMeteo(centrale); } catch { if (!z.dataset.ok) z.replaceChildren(el('div', 'Météo', 'titre'), el('p', 'Prévisions indisponibles. Nouvel essai dans quelques minutes.')); return; }
+  if (centrale !== R.centrale) return;
+  const now = Date.now(), pts = m.points, ici = pts.filter(p => p.t <= now).pop() || pts[0], ciel = cielDe(ici.ciel), auj = new Date();
+  const duJour = n => pts.filter(p => jourISO(new Date(p.t)) === jourISO(plusJours(auj, n)));
+  const soir = auj.getHours() >= 17 ? 1 : 0, a = duJour(soir), max = Math.round(Math.max(...a.map(p => p.temp))), min = Math.round(Math.min(...a.map(p => p.temp)));
+  // Journée de coulage : aujourd'hui jusqu'à 17 h, puis demain
+  const dem = soir, nomJour = dem ? 'demain' : "aujourd'hui";
+  const heures = []; for (let h = 7; h <= 17; h++) { const p = duJour(dem).find(p => new Date(p.t).getHours() === h); heures.push({ h, p, passe: !dem && h < auj.getHours(), avis: p && avisCoulage(p) }); }
+  const reste = heures.filter(x => x.p && !x.passe);
+  let meilleur = [], cours = []; for (const x of [...reste, null]) { if (x && x.avis.niveau === 0) cours.push(x); else { if (cours.length > meilleur.length) meilleur = cours; cours = []; } }
+  const raisons = {}; reste.forEach(x => x.avis.raisons.forEach(r => raisons[r] = (raisons[r] || 0) + 1));
+  const princ = Object.entries(raisons).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  let phrase;
+  if (!reste.length) phrase = `Coulage ${nomJour} : prévision en attente`;
+  else if (meilleur.length === reste.length) phrase = `Coulage ${nomJour} : feu vert toute la journée`;
+  else if (meilleur.length >= 2) phrase = `Coulage ${nomJour} : visez ${meilleur[0].h} h à ${meilleur.at(-1).h + 1} h`;
+  else if (reste.some(x => x.avis.niveau < 2)) phrase = `Coulage ${nomJour} : avec précautions`;
+  else phrase = `Coulage ${nomJour} : mieux vaut attendre`;
+  const debut = auj.setHours(18, 0, 0, 0) + dem * 864e5, gelNuit = pts.some(p => p.t >= debut && p.t <= debut + 14 * 36e5 && p.temp < 0);
+  let conseil = '';
+  if (princ.some(r => /gel|froid/.test(r))) conseil = 'Temps froid : pensez au béton accéléré.';
+  else if (princ.some(r => /chaleur/.test(r))) conseil = 'Il fait chaud : pensez au béton retardé.';
+  else if (gelNuit) conseil = 'Gel prévu la nuit suivante : protégez le béton frais.';
+  else if (princ.length) conseil = `En cause : ${princ.slice(0, 2).join(' et ')}.`;
+  const nuage = s => { const d = document.createElement('div'); d.innerHTML = dessinCiel(s); return d.firstChild; };
+
+  const haut = el('div', null, 'maintenant'), c = el('div', null, 'ciel');
+  c.append(el('b', ciel.mot), el('span', `${soir ? 'Demain' : "Aujourd'hui"} ${min}° à ${max}°, vent ${Math.round(ici.vent)}\u00a0km/h`));
+  const jrs = el('div', null, 'jours'), col = [1, 2, 3].map(n => {
+    const l = duJour(n), midi = l.filter(p => { const h = new Date(p.t).getHours(); return h >= 10 && h <= 16; }).sort((a, b) => b.pluie - a.pluie)[0] || l[0];
+    return l.length ? [new Intl.DateTimeFormat('fr-FR', { weekday: 'short' }).format(plusJours(new Date(), n)).replace('.', ''), cielDe(midi.ciel), Math.round(Math.max(...l.map(p => p.temp)))] : null; }).filter(Boolean);
+  jrs.style.gridTemplateColumns = `repeat(${col.length || 1},auto)`;
+  col.forEach(x => jrs.append(el('span', majuscule(x[0])))); col.forEach(x => jrs.append(nuage({ ...x[1], nuit: false }))); col.forEach(x => jrs.append(el('b', x[2] + '°')));
+  haut.append(nuage(ciel), el('div', Math.round(ici.temp) + '°', 'temp'), c, jrs);
+  const bas = el('div', null, 'coulage'), bande = el('div', null, 'heures');
+  heures.forEach(x => { const d = el('div', null, `n${x.avis ? x.avis.niveau : x.passe ? 0 : 2}${x.passe ? ' passe' : ''}`); d.append(el('i'), x.h + ' h'); bande.append(d); });
+  const cle = el('div', null, 'cle'); [['n0', 'favorable'], ['n1', 'précautions'], ['n2', 'à éviter']].forEach(([k, t]) => { const s = el('span', null, k); s.append(el('i'), t); cle.append(s); });
+  cle.append(el('em', 'Prévisions MET Norway, CC BY 4.0. Repère indicatif.'));
+  bas.append(el('div', phrase, 'titre'), el('div', conseil, 'conseil'), bande, cle);
+  z.replaceChildren(el('div', CENTRALES[centrale].nom, 'titre'), haut, bas); z.dataset.ok = 1;
+}
+
+/* ---------- Commandes ---------- */
+canal.onmessage = ({ data }) => {
+  const avant = R; R = lireReglages();
+  if (data.type === 'reglages') {
+    if (avant.centrale !== R.centrale) meteo();
+    if (avant.humour !== R.humour || avant.decalageHumour !== R.decalageHumour) humour();
+    if (avant.legendePhoto !== R.legendePhoto) photo(); else annonces();
+    if (JSON.stringify(avant.messages) !== JSON.stringify(R.messages)) iFil = 0;
+    preparerFil(); minute = -1; tic();
+  }
+  if (data.type === 'photos') photo();
+  if (data.type === 'recharger' && !apercu) location.reload();
+};
+$('bPlein').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+$('bPhotos').onclick = rouvrirDossier;
+addEventListener('dblclick', () => $('bPlein').click());
+let tSouris; const bouge = () => { if (apercu) return; document.body.classList.add('souris'); clearTimeout(tSouris); tSouris = setTimeout(() => document.body.classList.remove('souris'), 4000); };
+addEventListener('mousemove', bouge); addEventListener('keydown', bouge); addEventListener('touchstart', bouge);
+let tTaille; addEventListener('resize', () => { clearTimeout(tTaille); tTaille = setTimeout(() => { jour = ''; tic(); }, 200); });
+
+/* Empêche l'ordinateur d'éteindre l'écran */
+const eveil = async () => { try { if (!apercu && document.visibilityState === 'visible') await navigator.wakeLock.request('screen'); } catch {} };
+document.addEventListener('visibilitychange', eveil); eveil();
+if (!apercu) { const v = () => canal.postMessage({ type: 'vivant' }); v(); setInterval(v, 5000); navigator.storage?.persist?.(); }
+
+document.fonts.ready.then(() => { tic(); setInterval(tic, 1000); chargerActus(); meteo(); });
+setInterval(chargerActus, 10 * 6e4); setInterval(meteo, 5 * 6e4); addEventListener('online', () => { chargerActus(); meteo(); });
+</script>
+</body>
+</html>

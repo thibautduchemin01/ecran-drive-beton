@@ -1,0 +1,15 @@
+# INFOS MAISON, affichées entre deux actualités
+#
+# Une par ligne :   Titre | Texte
+# Pour ne l'afficher que certains jours, ajouter les jours à la fin :
+#                   Titre | Texte | mercredi, vendredi
+# Source des infos ci-dessous : drive-beton.fr (décembre 2026)
+
+Café et viennoiseries ce matin | Le mercredi et le vendredi matin, on vous accueille avec une boisson et des viennoiseries. | mercredi, vendredi
+Le distributeur est ouvert 7 j/7 | En semaine de 16 h à 20 h, le samedi de 12 h à 20 h, le dimanche de 7 h à 20 h. Paiement par carte bancaire.
+Le drive, sans rendez-vous | Du lundi au vendredi de 7 h à 18 h et le samedi de 7 h à 12 h.
+À partir de 50 litres | Soit environ deux brouettes. Vous ne prenez que la quantité dont vous avez besoin.
+Le béton magique | Une recette maison qui se remouille facilement sur le chantier, pour prendre son temps à la pose.
+Le béton luminescent | Il capte la lumière du jour et la restitue la nuit. Pour une allée qui brille sans électricité.
+Les légos béton | Des blocs emboîtables pour faire des cases de stockage, des clôtures ou des barrières.
+Un doute sur le bon béton ? | Demandez conseil à l'équipe, ou appelez la centrale de Bretteville au 02 31 06 00 59.

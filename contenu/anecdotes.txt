@@ -1,0 +1,141 @@
+# BLAGUES ET ANECDOTES DU JOUR
+#
+# Une par ligne. C'est tout !
+#   - Une BLAGUE s'écrit :     Question ou début | Chute
+#   - Une ANECDOTE s'écrit :   simplement le texte, sans barre verticale
+# Les lignes qui commencent par # sont ignorées.
+# L'écran alterne : un jour une blague, le lendemain une anecdote.
+
+# ---------- BLAGUES ----------
+Pourquoi le béton est-il toujours sûr de lui ? | Parce qu'il a pris.
+Que dit une toupie à une autre toupie en fin de journée ? | « J'ai la tête qui tourne. »
+Quel est le comble pour un maçon ? | Avoir un petit-fils qui fait le mur.
+Pourquoi les maçons sont-ils bons en amitié ? | Ils savent créer des liants.
+Que dit le sable au ciment ? | « Sans toi, je m'éparpille. »
+Quel est le comble pour un électricien ? | Ne pas être au courant.
+Quel est le comble pour un plombier ? | Avoir un fils qui prend la fuite.
+Pourquoi le grutier ne se fâche-t-il jamais ? | Il prend toujours de la hauteur.
+Que fait un niveau à bulle quand il est content ? | Il pétille.
+Pourquoi les briques ne partent-elles jamais en vacances ? | Elles sont au pied du mur.
+Le client : « Votre dalle, elle tiendra combien de temps ? » | Le maçon : « Plus longtemps que votre crédit. »
+Pourquoi le marteau a-t-il été licencié ? | Il tapait sur tout le monde.
+Quel est l'outil préféré des gens pressés ? | La scie sauteuse.
+Que dit une vis à un tournevis ? | « Arrête, tu me fais tourner la tête. »
+Pourquoi la bétonnière est-elle si populaire ? | Elle sait mélanger les gens.
+Comment reconnaît-on un béton bien élevé ? | Il se tient droit en société.
+Pourquoi faut-il toujours écouter un béton autoplaçant ? | Il sait trouver sa place tout seul.
+Le chef : « Le chantier sera fini lundi. » | L'équipe : « Quel lundi ? » Le chef : « Ne commencez pas. »
+Quel est le sport préféré des carreleurs ? | Le curling : tout est dans les joints et la glisse.
+Pourquoi l'échelle est-elle de bonne compagnie ? | Elle met tout le monde à niveau, barreau après barreau.
+Que dit un parpaing quand on le complimente ? | Rien, mais ça lui fait un bloc.
+Pourquoi le ferrailleur dort-il si bien ? | Il a des nerfs d'acier.
+Comment s'appelle un maçon qui travaille le dimanche ? | Personne ne sait : le téléphone est sur répondeur.
+Quel est le comble pour un architecte ? | Ne plus avoir de plan pour le week-end.
+Pourquoi le casque de chantier est-il modeste ? | Il sait que sans une tête, il n'est rien.
+Que commande un béton au restaurant ? | Un plat de résistance.
+Pourquoi le mètre ruban est-il fiable ? | Avec lui, pas de demi-mesure.
+« J'ai coulé ma terrasse moi-même ! » | « Ah, et vous l'avez commandée en pente ? »
+Deux grains de sable arrivent à la plage. | « Mince, c'est bondé aujourd'hui. »
+Que fait un maçon normand quand il pleut ? | Il travaille. Sinon, il ne travaillerait jamais.
+En Normandie, comment sait-on que c'est l'été ? | La pluie est plus chaude.
+On dit qu'il fait beau plusieurs fois par jour en Normandie. | La météo du jour confirme : tout dépend de la minute où vous regardez.
+Un Normand répond-il toujours « p'têt ben qu'oui, p'têt ben qu'non » ? | Ça dépend.
+Que dit une vache normande quand il fait soleil ? | « Méfiance. »
+Pourquoi les pommiers normands sont-ils détendus ? | Ils savent que tout finira en cidre.
+Quel est le café préféré des chantiers ? | Le café serré : ça se rapproche du mortier.
+Pourquoi les plongeurs plongent-ils en arrière ? | Parce qu'en avant, ils tomberaient dans le bateau.
+Quel est le comble pour un jardinier ? | Raconter des salades.
+Que dit une imprimante dans l'eau ? | « J'ai papier ! »
+Pourquoi les squelettes ne se battent-ils jamais entre eux ? | Ils n'ont pas les tripes.
+Que fait une fraise sur un cheval ? | Tagada, tagada, tagada.
+Quel est l'animal le plus heureux ? | Le hibou : sa femme est chouette.
+Que dit un zéro à un huit ? | « Jolie, la ceinture ! »
+Pourquoi le livre de maths est-il triste ? | Il a trop de problèmes.
+Quelle est la femelle du hamster ? | L'Amsterdam.
+C'est l'histoire d'un têtard qui croyait qu'il était tôt. | Mais en fait, il était têtard.
+Que dit un citron policier ? | « Plus un zeste ! »
+Pourquoi les canards sont-ils toujours à l'heure ? | Parce qu'ils sont dans l'étang.
+Qu'est-ce qui est jaune et qui attend ? | Jonathan.
+Comment appelle-t-on un chat tombé dans un pot de peinture le 25 décembre ? | Un chat-peint de Noël.
+Que dit un escargot sur le dos d'une tortue ? | « Youhouuu, moins vite ! »
+Quel est le comble pour un joueur de bowling ? | Perdre la boule.
+Pourquoi les vaches ferment-elles les yeux pendant la traite ? | Pour faire du lait concentré.
+Que fait un crocodile quand il rencontre une superbe femelle ? | Il Lacoste.
+Quel est le comble pour une horloge ? | Être mise au coin : elle n'aime pas perdre son temps.
+Deux tomates traversent la route, l'une se fait écraser. | L'autre : « Allez, viens, ketchup ! »
+Que se disent deux serpents qui se rencontrent ? | « Quelle heure reptile ? »
+Pourquoi les éléphants n'utilisent-ils pas d'ordinateur ? | Ils ont peur des souris.
+Quel est le comble pour un tatoueur ? | Ne pas marquer les esprits.
+Qu'est-ce qu'un canif ? | Un petit fien.
+Quel est le pays le plus cool du monde ? | Le Yémen.
+Que fait un informaticien quand il s'ennuie ? | Il se fichier.
+Quel est le comble pour un boulanger ? | Être dans le pétrin.
+Comment les abeilles communiquent-elles entre elles ? | Par e-miel.
+Quel est le dessert préféré des pompiers ? | La crème brûlée.
+Pourquoi le chef de chantier a-t-il emmené une échelle au bureau ? | On lui avait dit de voir plus haut.
+Que répond un béton prêt à l'emploi en entretien d'embauche ? | « Je suis disponible immédiatement, mais pas plus de deux heures. »
+Pourquoi le camion malaxeur ne garde-t-il aucun secret ? | Il finit toujours par vider son sac.
+Quelle est la différence entre un devis et un horoscope ? | L'horoscope tombe juste de temps en temps.
+Comment appelle-t-on une réunion de chantier qui finit à l'heure ? | Une légende.
+
+# ---------- ANECDOTES ----------
+Le dôme du Panthéon de Rome a près de 1 900 ans. C'est toujours la plus grande coupole en béton non armé du monde.
+Le béton est le matériau le plus utilisé au monde. Dans la vie courante, seule l'eau fait mieux.
+Le béton armé doit beaucoup à un jardinier : en 1867, Joseph Monier brevetait… des bacs à fleurs en ciment et en fer.
+En 1848, Joseph-Louis Lambot construisait une barque en ciment armé. Elle flottait très bien, et elle existe encore.
+Chaque année, des étudiants ingénieurs font la course dans des canoës en béton. Et oui, ils flottent.
+Le béton ne sèche pas : il durcit par réaction chimique avec l'eau. C'est pour cela qu'il peut durcir au fond de la mer.
+Certains bétons romains se réparent tout seuls : au contact de l'eau, de petits grains de chaux viennent reboucher les fissures.
+Thomas Edison a voulu couler des maisons entières en béton d'un seul coup. Il imaginait même les meubles qui allaient avec.
+Sans les tuyaux d'eau froide noyés dans la masse, le béton du barrage Hoover aurait mis environ 125 ans à refroidir.
+En 1944, le port artificiel d'Arromanches a traversé la Manche en pièces détachées, dont d'énormes caissons en béton qui flottaient.
+Pendant les deux guerres mondiales, l'acier manquait : on a donc construit des navires en béton. Et ils naviguaient.
+Le mot « béton » vient de l'ancien français « betun », lui-même tiré du latin « bitumen »… comme le bitume.
+Le centre-ville du Havre, reconstruit en béton par Auguste Perret, est inscrit au patrimoine mondial de l'Unesco depuis 2005.
+Les deux pylônes du pont de Normandie sont verticaux, mais leurs sommets sont plus écartés que leurs bases : la faute à la courbure de la Terre.
+La grue de chantier doit son nom à l'oiseau, à cause de son long cou.
+Le mortier de certaines portions de la Grande Muraille de Chine contient… du riz gluant.
+Pour la tour Burj Khalifa, à Dubaï, le béton a été pompé à plus de 600 mètres de haut. On coulait la nuit, avec de la glace dans le mélange.
+Le sable du désert est trop rond et trop lisse pour faire un bon béton. Résultat : Dubaï importe du sable.
+Le viaduc de Millau est plus haut que la tour Eiffel.
+En été, la tour Eiffel grandit de quelques centimètres : le métal se dilate avec la chaleur.
+La tour de Pise penchait déjà alors que le chantier n'en était qu'au troisième étage. Ils ont continué.
+La Sagrada Família de Barcelone a obtenu son permis de construire en 2019, soit 137 ans après le début du chantier.
+L'Empire State Building a été construit en un peu plus d'un an, au début des années 1930.
+La pyramide de Khéops est restée la plus haute construction humaine pendant plus de 3 800 ans.
+Sur le chantier du barrage Hoover, des ouvriers trempaient leurs chapeaux dans le goudron pour les durcir : des ancêtres du casque de chantier.
+Le WD-40 porte ce nom parce que la formule a fonctionné au quarantième essai.
+Le papier bulle a été inventé en 1957 pour servir… de papier peint.
+La boîte de conserve a été inventée une cinquantaine d'années avant l'ouvre-boîte. En attendant, c'était marteau et burin.
+Le Post-it est né d'un ratage : une colle qui ne collait pas assez.
+Le four à micro-ondes a été imaginé par un ingénieur dont la barre chocolatée avait fondu dans la poche, près d'un radar.
+Le Velcro a été inventé en observant les fleurs de bardane accrochées aux poils d'un chien.
+La première webcam du monde surveillait une cafetière, à l'université de Cambridge : personne ne voulait se lever pour rien.
+En 1947, des ingénieurs ont trouvé un vrai papillon de nuit coincé dans leur ordinateur. Ils l'ont scotché dans le registre.
+En 1386, à Falaise, une truie a été jugée et condamnée par un tribunal.
+Aux funérailles de Guillaume le Conquérant, à Caen, un homme a interrompu la cérémonie pour réclamer le prix du terrain. Il a été payé.
+La tapisserie de Bayeux n'est pas une tapisserie : c'est une broderie, longue d'environ 68 mètres.
+Le camembert doit une bonne part de sa célébrité aux soldats de 14-18, qui en recevaient dans les tranchées.
+Il existe en France un village qui s'appelle Y. C'est dans la Somme.
+La guerre la plus courte de l'histoire a opposé le Royaume-Uni et Zanzibar en 1896. Elle a duré moins d'une heure.
+En 1932, l'armée australienne a mené une opération contre des émeus. Les émeus ont gagné.
+L'animal national de l'Écosse est la licorne.
+Le wombat fait des crottes en forme de cube. Le règne animal a donc inventé le parpaing avant nous.
+La pieuvre a trois cœurs et le sang bleu.
+Les loutres de mer se tiennent parfois par la patte en dormant, pour ne pas dériver chacune de leur côté.
+Les vaches ont des copines préférées, et sont moins stressées quand elles sont ensemble.
+Chez les manchots Adélie, le nid se construit caillou par caillou. Certains volent ceux du voisin.
+La girafe a sept vertèbres dans le cou. Exactement comme vous.
+Les requins existaient avant les arbres.
+Le colibri est capable de voler en marche arrière.
+Le flamant rose naît gris : c'est son alimentation qui le colore.
+Le tardigrade, une bestiole de moins d'un millimètre, a survécu à un séjour dans le vide spatial.
+Botaniquement, la banane est une baie. La fraise, non.
+Dans le mot « oiseau », aucune lettre ne se prononce comme elle le ferait toute seule.
+Sur Vénus, une journée dure plus longtemps qu'une année.
+La Lune s'éloigne de la Terre d'environ 3,8 centimètres par an.
+Un éclair chauffe l'air à environ 30 000 °C : plus chaud que la surface du Soleil.
+Un petit nuage de beau temps pèse environ 500 tonnes. Soit une bonne vingtaine de toupies pleines qui flottent.
+Cléopâtre a vécu plus près des premiers pas sur la Lune que de la construction de la grande pyramide.
+L'université d'Oxford est plus ancienne que l'Empire aztèque.
+Mélangez bien un jeu de 52 cartes : il est quasi certain que cet ordre n'a jamais existé auparavant.

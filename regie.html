@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Régie Drive Béton</title>
+<link rel="icon" href="icone.svg"><link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Rubik;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/rubik@6.0.0/files/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900}
+:root{--beton:#E3E2DE;--trait:#CFCDC7;--encre:#232323;--gris:#5C5A55;--orange:#F4791F;--bleu:#155FCB;--rouge:#C92A1E;--vert:#1B7F4B}
+*{box-sizing:border-box;margin:0}
+body{background:var(--beton);color:var(--encre);font:400 16px/1.5 Rubik,system-ui,sans-serif}
+.page{max-width:1320px;margin:auto;padding:28px 28px 60px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:32px;align-items:start}
+h1{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:20px;font-weight:700;margin-bottom:14px}
+.gauche{position:sticky;top:28px;display:grid;gap:18px}
+.vue{aspect-ratio:16/9;width:100%;border:8px solid var(--encre);border-radius:8px;background:var(--encre);display:block}
+.etat{display:flex;align-items:center;gap:10px;font-weight:500}
+.etat::before{content:"";width:12px;height:12px;border-radius:50%;background:#A3A097;flex:none}.etat.oui::before{background:var(--vert)}
+.droite{display:grid;gap:18px}
+section{background:#fff;border-radius:8px;padding:22px 24px}
+p.aide,.aide{color:var(--gris);font-size:15px}
+.rang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.champ{display:grid;gap:6px;margin-top:14px}.champ>span,.duo label>span{font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.duo label{display:grid;gap:6px}
+input[type=text],input[type=date],input[type=time],textarea,select{font:inherit;width:100%;padding:10px 12px;border:1.5px solid #8E8B84;border-radius:6px;background:#fff;color:inherit}
+textarea{min-height:84px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--bleu);flex:none;margin:0}
+input[type=range]{width:100%;accent-color:var(--bleu)}
+.coche{display:flex;gap:10px;align-items:center;padding:5px 0;cursor:pointer}
+button,.bouton{font:600 16px/1.2 Rubik,sans-serif;padding:12px 18px;border-radius:8px;border:2px solid var(--encre);background:#fff;color:var(--encre);cursor:pointer;text-decoration:none}
+button:hover{background:#F1F0ED}
+button.fort{background:var(--orange);border-color:var(--orange)}button.fort:hover{background:#FF8D3A}
+button.lien{border:0;padding:6px 4px;color:var(--rouge);background:none;text-decoration:underline}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.liste{list-style:none;padding:0;display:grid}
+.liste li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--trait)}
+.liste b{display:block;font-weight:600}
+.err{color:var(--rouge);font-weight:500}.bon{color:var(--vert);font-weight:500}
+code{font:14px/1.45 ui-monospace,Consolas,monospace;display:block;background:var(--beton);padding:12px;border-radius:6px;overflow-wrap:anywhere;margin:10px 0;user-select:all}
+summary{font-weight:700;font-size:20px;cursor:pointer}details[open] summary{margin-bottom:12px}
+ol{padding-left:22px;display:grid;gap:6px}
+[hidden]{display:none!important}
+@media(max-width:960px){.page{grid-template-columns:minmax(0,1fr);padding:18px}.gauche{position:static}.duo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="gauche">
+    <h1>Régie de l'écran</h1>
+    <iframe class="vue" src="index.html?apercu=1" title="Aperçu de l'écran" tabindex="-1"></iframe>
+    <div class="etat" id="etat">Aucun écran ouvert</div>
+    <div class="rang"><button class="fort" id="ouvrir">Ouvrir l'écran</button><button id="recharger">Recharger l'écran</button></div>
+    <p class="aide">Chaque réglage s'applique tout de suite, sans enregistrer. Sur l'écran, un double-clic met en plein écran.</p>
+  </div>
+
+  <div class="droite">
+    <section>
+      <h2>Photos</h2>
+      <p id="photoEtat" class="aide" role="status"></p>
+      <div class="rang" style="margin-top:12px"><button class="fort" id="dossier">Choisir le dossier</button><button id="rouvrir" class="fort" hidden>Rouvrir le dossier</button><button id="suivante">Changer la photo du jour</button></div>
+      <label class="coche" style="margin-top:12px"><input type="checkbox" data-r="legendePhoto"> Afficher le nom du fichier en légende</label>
+      <p class="aide">Les photos restent sur cet ordinateur, elles ne partent pas sur internet.</p>
+    </section>
+
+    <section>
+      <h2>Messages à l'équipe</h2>
+      <form id="fMessage">
+        <label class="champ" style="margin-top:0"><span>Titre</span><input type="text" id="mTitre" maxlength="90" required placeholder="Réunion sécurité jeudi à 8 h"></label>
+        <label class="champ"><span>Texte</span><textarea id="mTexte" maxlength="400" placeholder="Rendez-vous au bureau, café offert."></textarea></label>
+        <div class="duo"><label><span>À partir du</span><input type="date" id="mDebut"></label><label><span>Jusqu'au (inclus)</span><input type="date" id="mFin"></label></div>
+        <label class="coche" style="margin:12px 0"><input type="checkbox" id="mPlein"> Afficher en grand, à la place de la photo</label>
+        <button class="fort">Afficher ce message</button>
+      </form>
+      <ul class="liste" id="messages" style="margin-top:18px"></ul>
+    </section>
+
+    <section>
+      <h2>Actualités</h2>
+      <div id="themes"></div>
+      <label class="coche"><input type="checkbox" data-r="infosMaison"> Infos Drive Béton (horaires, produits)</label>
+      <label class="champ"><span>Durée d'affichage : <output id="dOut"></output> secondes</span><input type="range" min="6" max="40" step="1" data-r="dureeActu"></label>
+      <label class="champ"><span>Masquer les articles contenant ces mots</span><textarea data-r="motsMasques"></textarea></label>
+      <p class="aide">Séparez les mots par des virgules.</p>
+      <ul class="liste" id="sources" style="margin-top:14px"></ul>
+    </section>
+
+    <section>
+      <h2>Blague ou anecdote</h2>
+      <div id="humour"></div>
+      <div class="rang" style="margin-top:12px"><button id="autre">En changer pour aujourd'hui</button></div>
+    </section>
+
+    <section>
+      <h2>Météo et veille</h2>
+      <label class="champ" style="margin-top:0"><span>Centrale</span><select data-r="centrale"><option value="bretteville">Bretteville-l'Orgueilleuse</option><option value="vimoutiers">Vimoutiers</option></select></label>
+      <label class="coche" style="margin-top:14px"><input type="checkbox" data-r="veille"> Mettre l'écran en noir la nuit</label>
+      <div class="duo" style="margin-top:6px"><label><span>De</span><input type="time" data-r="veilleDebut"></label><label><span>À</span><input type="time" data-r="veilleFin"></label></div>
+    </section>
+
+    <section>
+      <details><summary>Lancer l'écran au démarrage de l'ordinateur</summary>
+        <ol>
+          <li>Clic droit sur le Bureau, Nouveau, Raccourci.</li>
+          <li>Collez cette ligne comme emplacement :<code id="cmd"></code><button id="copier">Copier la ligne</button></li>
+          <li>Faites Windows + R, tapez <strong>shell:startup</strong>, puis glissez le raccourci dans le dossier qui s'ouvre.</li>
+        </ol>
+        <p class="aide" style="margin-top:12px">Pour quitter l'écran : Alt + F4. Utilisez toujours le même navigateur pour l'écran et pour la régie, car les réglages et les photos y sont rangés.</p>
+      </details>
+    </section>
+  </div>
+</div>
+<script src="commun.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (n, t, c) => { const e = document.createElement(n); if (t != null) e.textContent = t; if (c) e.className = c; return e; };
+let R = lireReglages();
+const poser = m => { R = enregistrer(m); };
+
+/* Champs simples */
+document.querySelectorAll('[data-r]').forEach(e => {
+  const k = e.dataset.r, coche = e.type === 'checkbox';
+  if (coche) e.checked = R[k]; else e.value = R[k];
+  let t;
+  e.addEventListener('input', () => {
+    if (k === 'dureeActu') $('dOut').textContent = e.value;
+    clearTimeout(t); t = setTimeout(() => { if (e.type === 'time' && !e.value) return; poser({ [k]: coche ? e.checked : e.type === 'range' ? +e.value : e.value }); }, e.matches('textarea,[type=range]') ? 500 : 0);
+  });
+});
+$('dOut').textContent = R.dureeActu;
+
+/* Blague ou anecdote */
+[['alterner', 'Un jour une blague, un jour une anecdote'], ['blagues', 'Seulement des blagues'], ['anecdotes', 'Seulement des anecdotes']].forEach(([v, t]) => {
+  const l = el('label', null, 'coche'), i = el('input'); i.type = 'radio'; i.name = 'humour'; i.checked = R.humour === v;
+  i.onchange = () => poser({ humour: v }); l.append(i, t); $('humour').append(l);
+});
+$('autre').onclick = () => poser({ decalageHumour: R.decalageHumour + (R.humour === 'alterner' ? 2 : 1) });
+
+/* Photos */
+async function etatPhotos() {
+  if (!window.showDirectoryPicker) { $('photoEtat').textContent = 'Ce navigateur ne sait pas lire un dossier. Ouvrez la régie avec Google Chrome ou Microsoft Edge, sur ordinateur.'; $('dossier').disabled = true; return; }
+  const a = await accesDossier(), h = await lire('dossier'), p = await lire('photos');
+  $('rouvrir').hidden = a !== 'demander'; $('dossier').className = a === 'aucun' ? 'fort' : '';
+  $('dossier').textContent = a === 'aucun' ? 'Choisir le dossier' : 'Changer de dossier'; $('suivante').disabled = !p?.reserve?.length;
+  let t = 'Choisissez le dossier qui contient les photos. Une nouvelle photo sera tirée chaque jour.';
+  if (a === 'ok') t = !p ? `Lecture du dossier « ${h.name} »…` : p.total ? `Dossier « ${h.name} » : ${p.total} photo${p.total > 1 ? 's' : ''}.` : `Le dossier « ${h.name} » ne contient aucune photo lisible (JPG, PNG, WebP). Les photos HEIC d'iPhone doivent être converties en JPG.`;
+  if (a === 'ok' && p?.illisibles?.length) t += ` ${p.illisibles.length} fichier(s) illisible(s) ignoré(s).`;
+  if (a === 'demander') t = `Le navigateur attend votre accord pour relire le dossier « ${h.name} ». Choisissez « Autoriser à chaque visite » pour ne plus avoir à le refaire. En attendant, l'écran utilise les ${p?.reserve?.length || 0} photos déjà préparées.`;
+  $('photoEtat').textContent = t;
+}
+$('dossier').onclick = async () => { try { await choisirDossier(); etatPhotos(); await photoDuJour(); canal.postMessage({ type: 'photos' }); } catch (e) { if (e.name !== 'AbortError') { $('photoEtat').textContent = "Ce dossier n'a pas pu être ouvert. Essayez-en un autre, par exemple dans Images."; return; } } etatPhotos(); };
+$('rouvrir').onclick = async () => { try { if (await rouvrirDossier()) { await photoDuJour(); canal.postMessage({ type: 'photos' }); } } catch {} etatPhotos(); };
+$('suivante').onclick = async () => { await photoDuJour({ suivante: true }); canal.postMessage({ type: 'photos' }); etatPhotos(); };
+etatPhotos(); setInterval(etatPhotos, 5000);
+
+/* Messages */
+$('mDebut').value = jourISO();
+$('fMessage').onsubmit = e => {
+  e.preventDefault();
+  const m = { id: Date.now(), titre: $('mTitre').value.trim(), texte: $('mTexte').value.trim(), debut: $('mDebut').value, fin: $('mFin').value, plein: $('mPlein').checked };
+  if (!m.titre) return;
+  $('mFin').setCustomValidity('');
+  if (m.debut && m.fin && m.fin < m.debut) { $('mFin').setCustomValidity('La date de fin est avant la date de début.'); $('mFin').reportValidity(); return; }
+  poser({ messages: [...R.messages, m] }); e.target.reset(); $('mDebut').value = jourISO(); listeMessages();
+};
+$('mFin').oninput = $('mDebut').oninput = () => $('mFin').setCustomValidity('');
+const court = d => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' }).format(new Date(d + 'T12:00'));
+function listeMessages() {
+  $('messages').replaceChildren(...R.messages.map(m => {
+    const j = jourISO(), li = el('li'), d = el('div'), etat = m.fin && m.fin < j ? 'Terminé' : m.debut && m.debut > j ? `À partir du ${court(m.debut)}` : m.fin ? `Affiché jusqu'au ${court(m.fin)}` : "Affiché jusqu'à ce que vous le retiriez";
+    d.append(el('b', m.titre), el('span', etat + (m.plein ? ', en grand' : ''), 'aide'));
+    const b = el('button', 'Retirer', 'lien'); b.setAttribute('aria-label', 'Retirer le message ' + m.titre); b.onclick = () => { poser({ messages: R.messages.filter(x => x.id !== m.id) }); listeMessages(); };
+    li.append(d, b); return li;
+  }));
+}
+listeMessages();
+
+/* Sources d'actualités */
+async function sources() {
+  let cfg = [], etat = null;
+  try { cfg = (await lireLignes('contenu/sources-actus.txt')).map(l => l.split('|').map(x => x.trim())); } catch {}
+  try { etat = await lireActus(); } catch {}
+  $('themes').replaceChildren(...[...new Set(cfg.map(c => c[0]))].map(t => {
+    const l = el('label', null, 'coche'), i = el('input'); i.type = 'checkbox'; i.checked = !R.themesOff.includes(t);
+    i.onchange = () => poser({ themesOff: i.checked ? R.themesOff.filter(x => x !== t) : [...R.themesOff, t] });
+    l.append(i, `${t} (${cfg.filter(c => c[0] === t).map(c => c[1]).join(', ')})`); return l;
+  }));
+  const li = (a, b, c) => { const x = el('li'); x.append(el('span', a), el('span', b, c)); return x; };
+  if (!etat) return $('sources').replaceChildren(li('Première mise à jour', "en attente (voir l'onglet Actions sur GitHub)", 'aide'));
+  $('sources').replaceChildren(li('Dernière mise à jour', new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(etat.maj)),
+    ...etat.sources.map(s => li(s.nom, s.erreur ? 'Erreur : ' + s.erreur : `${s.nombre} articles`, s.erreur ? 'err' : 'bon')));
+}
+sources(); setInterval(sources, 10 * 6e4);
+
+/* Écran */
+const adresse = new URL('index.html', location.href).href;
+$('cmd').textContent = `cmd /c start "" ${/Edg\//.test(navigator.userAgent) ? 'msedge' : 'chrome'} --app="${adresse}" --start-fullscreen`;
+$('copier').onclick = async () => { try { await navigator.clipboard.writeText($('cmd').textContent); $('copier').textContent = 'Ligne copiée'; } catch { $('copier').textContent = 'Sélectionnez la ligne et copiez-la'; } setTimeout(() => $('copier').textContent = 'Copier la ligne', 2500); };
+$('ouvrir').onclick = async () => {
+  let o = '';
+  try { // s'il y a un deuxième écran branché, on ouvre directement dessus
+    if (screen.isExtended && window.getScreenDetails) { const d = await getScreenDetails(), s = d.screens.find(x => x !== d.currentScreen); if (s) o = `popup,left=${s.availLeft},top=${s.availTop},width=${s.availWidth},height=${s.availHeight}`; }
+  } catch {}
+  open('index.html', 'ecran', o);
+};
+$('recharger').onclick = () => canal.postMessage({ type: 'recharger' });
+let vu = 0;
+canal.onmessage = ({ data }) => { if (data.type === 'vivant') { vu = Date.now(); majEtat(); } if (data.type === 'photos') etatPhotos(); if (data.type === 'reglages') { R = lireReglages(); listeMessages(); } };
+const majEtat = () => { const ok = Date.now() - vu < 70000; $('etat').className = 'etat' + (ok ? ' oui' : ''); $('etat').textContent = ok ? "L'écran est allumé" : 'Aucun écran ouvert'; $('recharger').disabled = !ok; };
+majEtat(); setInterval(majEtat, 5000);
+</script>
+</body>
+</html>

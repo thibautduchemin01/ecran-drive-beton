@@ -1,0 +1,2 @@
+{ "name": "Écran Drive Béton", "short_name": "Écran", "lang": "fr", "start_url": "regie.html", "scope": "./", "display": "standalone", "background_color": "#E3E2DE", "theme_color": "#232323",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }] }
