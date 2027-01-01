@@ -67,6 +67,10 @@ header{grid-area:tete;display:flex;align-items:center;gap:3.4rem}
 .saint,.ferie{padding:2.2rem 3.4rem 2rem}
 .saint{grid-area:saint;--c:var(--jaune);--p:#D99B0D;--t:var(--encre)}
 .ferie{grid-area:ferie;--c:var(--encre);--p:#3E3D3B;--t:#fff}
+.ferie.secu{--c:#1B7F4B;--p:#135C36}
+/* Jour d'anniversaire : les plots deviennent des bougies */
+.saint.fete::after{content:"";position:absolute;left:1rem;right:1rem;top:-3.3rem;height:1.6rem;background:radial-gradient(ellipse .55rem .8rem at 5.7rem .8rem,var(--orange) 96%,transparent) left/11.4rem 100%;background-repeat:round}
+.date small{display:block;font-size:2.3rem;font-weight:500;letter-spacing:0;line-height:1.3}
 .grand{font-weight:800;font-size:5.4rem;line-height:1.05;letter-spacing:-.02em;margin-top:.8rem;overflow-wrap:anywhere}
 .petit{font-size:2.2rem;margin-top:auto}
 
@@ -79,7 +83,7 @@ header{grid-area:tete;display:flex;align-items:center;gap:3.4rem}
 .actu .ajuste{font-size:4rem;margin-top:1.2rem}
 .actu h2{font-size:1em;font-weight:700;line-height:1.16;letter-spacing:-.012em;text-wrap:pretty}
 .actu p{font-size:.62em;line-height:1.35;margin-top:.5em;white-space:pre-line}
-.actu.message{--c:var(--rouge);--p:#9C1E14;--t:#fff}.actu.maison{--c:var(--beton2);--p:#B5B2AA}
+.actu.message{--c:var(--rouge);--p:#9C1E14;--t:#fff}.actu.securite{--c:#1B7F4B;--p:#135C36;--t:#fff}.actu.fete{--c:var(--jaune);--p:#D99B0D}.actu.maison{--c:var(--beton2);--p:#B5B2AA}
 .pas{display:flex;gap:.7rem;margin-top:1.4rem}.pas i{height:.6rem;flex:1;max-width:6rem;border-radius:.3rem;background:currentColor;opacity:.2}.pas i.ici{opacity:1}
 
 .veille{position:fixed;inset:0;background:#000;color:#6b6964;display:none;z-index:20}
@@ -104,13 +108,13 @@ body.souris .outils{display:flex}
 <main class="mur">
   <header>
     <div class="logo"><img src="logo.png" alt="Drive Béton" id="logo"></div>
-    <div class="date" id="date"></div>
+    <div class="date"><span id="date"></span><small id="ferieLigne"></small></div>
     <div class="heure" id="heure"></div>
   </header>
   <figure class="bloc photo"><div class="cadre" id="cadre"></div></figure>
   <section class="bloc meteo" id="meteo"><div class="titre">Météo</div><p>Chargement…</p></section>
-  <section class="bloc saint"><div class="titre" id="saintTitre">Saint du jour</div><div class="grand" id="saintNom"></div><div class="petit" id="saintDemain"></div></section>
-  <section class="bloc ferie"><div class="titre">Prochain jour férié</div><div class="grand" id="ferieNom"></div><div class="petit" id="ferieQuand"></div></section>
+  <section class="bloc saint" id="saint"><div class="titre" id="saintTitre">Saint du jour</div><div class="grand" id="saintNom"></div><div class="petit" id="saintDemain"></div></section>
+  <section class="bloc ferie" id="ferie"><div class="titre" id="ferieTitre">Prochain jour férié</div><div class="grand" id="ferieNom"></div><div class="petit" id="ferieQuand"></div></section>
   <section class="bloc humour" id="humour"><div class="titre" id="humourTitre"></div><div class="ajuste" id="humourTexte"></div></section>
   <section class="bloc actu" id="actu"><div class="titre" id="actuTitre"></div><div class="ajuste" id="actuTexte"></div><div class="pas" id="actuPas"></div></section>
 </main>
@@ -169,14 +173,30 @@ function tic() {
 }
 function nouveauJour(d) {
   txt($('date'), majuscule(fJ.format(d).replace(/ 1 /, ' 1er ')));
-  const s = saintDe(d), t = saintDe(plusJours(d, 1));
-  txt($('saintTitre'), s.fete ? "Aujourd'hui" : 'Bonne fête aux'); txt($('saintNom'), s.nom); ajusterLigne($('saintNom'), 9);
-  txt($('saintDemain'), `Demain : ${t.nom}`);
-  const f = prochainFerie(d);
-  txt($('ferieNom'), f.nom); ajusterLigne($('ferieNom'), 9);
+  blocs(d); humour(); photo(); preparerFil();
+}
+function blocs(d = new Date()) {
+  // Bloc jaune : anniversaire du jour, sinon le saint
+  const s = saintDe(d), noms = fetesDuJour(R, d).filter(p => p.type === 'anniversaire').map(p => p.prenom);
+  $('saint').classList.toggle('fete', noms.length > 0);
+  txt($('saintTitre'), noms.length ? 'Joyeux anniversaire' : s.fete ? "Aujourd'hui" : 'Bonne fête aux');
+  txt($('saintNom'), noms.length ? enListe(noms) : s.nom); ajusterLigne($('saintNom'), 6.7);
+  let bas = `Demain : ${saintDe(plusJours(d, 1)).nom}`;
+  if (noms.length) bas = s.fete ? s.nom : `Et bonne fête aux ${s.nom}`;
+  else for (let i = 1; i <= 3; i++) { // un anniversaire dans les trois jours : on l'annonce
+    const q = plusJours(d, i), b = fetesDuJour(R, q).filter(p => p.type === 'anniversaire').map(p => p.prenom);
+    if (b.length) { bas = `${i === 1 ? 'Demain' : majuscule(new Intl.DateTimeFormat('fr-FR', { weekday: 'long' }).format(q))}, anniversaire : ${enListe(b)}`; break; }
+  }
+  txt($('saintDemain'), bas);
+  // Bloc voisin : compteur sécurité s'il est réglé, sinon le prochain jour férié
+  const f = prochainFerie(d), c = compteurSecurite(R, d);
   const quand = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(f.date).replace(/ 1 /, ' 1er ');
-  txt($('ferieQuand'), f.dans === 0 ? "C'est aujourd'hui" : f.dans === 1 ? 'Demain' : `${majuscule(quand)}, dans ${f.dans} jours`);
-  humour(); photo(); preparerFil();
+  const dans = f.dans === 0 ? "C'est aujourd'hui" : f.dans === 1 ? 'Demain' : `${majuscule(quand)}, dans ${f.dans} jours`;
+  $('ferie').classList.toggle('secu', !!c);
+  txt($('ferieTitre'), c ? 'Sécurité' : 'Prochain jour férié');
+  txt($('ferieNom'), c ? `${c.jours.toLocaleString('fr-FR')} jour${c.jours > 1 ? 's' : ''}` : f.nom); ajusterLigne($('ferieNom'), 6.7);
+  txt($('ferieQuand'), c ? majuscule(c.suite) : dans);
+  txt($('ferieLigne'), !c ? '' : f.dans === 0 ? `Férié : ${f.nom}` : `Prochain férié : ${f.nom}, ${f.dans === 1 ? 'demain' : `${quand}`}`);
 }
 
 /* ---------- Blague ou anecdote ---------- */
@@ -226,7 +246,7 @@ function annonces() { // messages « en grand » : ils prennent la place de la p
 setInterval(() => { iAnnonce++; if (messagesActifs(R).filter(x => x.plein).length > 1) annonces(); }, 20000);
 
 /* ---------- Actualités, messages et infos maison ---------- */
-let actus = null, infos = null, fil = [], iFil = 0, tFil;
+let actus = null, infos = null, consignes = [], fil = [], iFil = 0, tFil;
 const normal = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const ilya = d => { const m = Math.round((Date.now() - d) / 6e4); if (m < 60) return m < 2 ? "à l'instant" : `il y a ${m} min`; const h = Math.round(m / 60); if (h < 24) return `il y a ${h} h`; const j = Math.round(h / 24); return j === 1 ? 'hier' : `il y a ${j} jours`; };
 function preparerFil() {
@@ -243,10 +263,25 @@ function preparerFil() {
   const maison = !R.infosMaison ? [] : (infos || []).map(l => l.split('|').map(x => x.trim()))
     .filter(p => p.length > 1 && (!p[2] || p[2].toLowerCase().split(/\s*,\s*/).includes(j))).map(p => ({ genre: 'maison', titre: p[0], texte: p[1], entete: 'Chez Drive Béton' }));
   const messages = messagesActifs(R).filter(m => !m.plein).map(m => ({ genre: 'message', titre: m.titre, texte: m.texte, entete: "Message de l'équipe" }));
+  // Vie d'équipe et sécurité passent dans le fil avec les messages
+  const auj = new Date(), nomJour = q => majuscule(new Intl.DateTimeFormat('fr-FR', { weekday: 'long' }).format(q));
+  const fete = (p, q) => {
+    const avant = q ? nomJour(q) + ', ' : '';
+    if (p.type === 'anniversaire') return q ? { titre: `${avant}c'était l'anniversaire de ${p.prenom}`, texte: 'Il est encore temps de le lui souhaiter !' } : { titre: `Joyeux anniversaire ${p.prenom} !`, texte: "Toute l'équipe te souhaite une belle journée." };
+    if (!p.ans) return q ? null : { titre: `Bienvenue ${p.prenom} !`, texte: "Premier jour chez Drive Béton. On compte sur vous pour l'accueillir." };
+    return { titre: `${avant}${p.prenom} ${q ? 'a fêté' : 'fête'} ${p.ans} an${p.ans > 1 ? 's' : ''} chez Drive Béton`, texte: 'Merci pour tout le chemin parcouru ensemble.' };
+  };
+  const fetes = fetesDuJour(R, auj).map(p => fete(p));
+  if (auj.getDay() === 1) for (const n of [-2, -1]) fetes.push(...fetesDuJour(R, plusJours(auj, n)).map(p => fete(p, plusJours(auj, n)))); // le lundi, on rattrape le week-end
+  messages.push(...fetes.filter(Boolean).map(x => ({ genre: 'fete', entete: "Dans l'équipe", ...x })));
+  const c = R.consigne && consigneDeLaSemaine(consignes, R);
+  if (c) messages.push({ genre: 'securite', titre: c[0], texte: c[1], entete: 'Sécurité, la consigne de la semaine' });
   fil = news.length ? [] : [...maison];
   news.forEach((n, i) => { fil.push(n); if (i % 3 === 2 && maison.length) fil.push(maison[Math.floor(i / 3) % maison.length]); });
   if (news.length && news.length < 3) fil.push(...maison);
-  if (messages.length) { const f = fil; fil = []; if (!f.length) fil = messages; f.forEach((x, i) => { if (i % 4 === 0) fil.push(messages[(i / 4) % messages.length]); fil.push(x); }); }
+  if (messages.length) { const f = fil; fil = []; if (!f.length) fil = messages; const pas = Math.min(4, Math.max(1, Math.floor(f.length / messages.length))); // chaque message passe au moins une fois par tour
+    f.forEach((x, i) => { if (i % pas === 0) fil.push(messages[(i / pas) % messages.length]); fil.push(x); });
+    fil.push(...messages.slice(Math.ceil(f.length / pas))); }
   if (!fil.length) fil = [{ genre: '', titre: 'Pas encore d’actualités', texte: 'Elles arrivent avec la prochaine mise à jour.', entete: 'Actualités' }];
   iFil %= fil.length; montrer();
 }
@@ -264,6 +299,7 @@ function montrer() {
 }
 async function chargerActus() {
   try { infos = await lireLignes('contenu/infos-maison.txt'); } catch {}
+  try { consignes = await lireLignes('contenu/securite.txt'); } catch {}
   try { actus = await lireActus(); } catch (e) { console.warn(e); }
   preparerFil();
 }
@@ -321,7 +357,7 @@ canal.onmessage = ({ data }) => {
     if (avant.humour !== R.humour || avant.decalageHumour !== R.decalageHumour) humour();
     if (avant.legendePhoto !== R.legendePhoto) photo(); else annonces();
     if (JSON.stringify(avant.messages) !== JSON.stringify(R.messages)) iFil = 0;
-    preparerFil(); minute = -1; tic();
+    blocs(); preparerFil(); minute = -1; tic();
   }
   if (data.type === 'photos') photo();
   if (data.type === 'recharger' && !apercu) location.reload();

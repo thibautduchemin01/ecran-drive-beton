@@ -12,6 +12,9 @@ const DEFAUTS = {
   motsMasques: 'meurtre, viol, tué, cadavre, agression, suicide, féminicide, homicide, attentat, pédo, morts, mortel, la mort, le corps, défunt, frappe, missile, raciste, disparition',
   legendePhoto: false,
   messages: [],                // {id, titre, texte, debut, fin, plein}
+  equipe: [],                  // {id, prenom, type: 'anniversaire' | 'arrivee', jour, mois, annee}
+  accident: '', record: 0, compteur: 'sans accident', // accident : date du dernier, vide = compteur masqué
+  consigne: true, decalageConsigne: 0,
   veille: false, veilleDebut: '19:30', veilleFin: '06:30'
 };
 const CENTRALES = {
@@ -201,6 +204,25 @@ function messagesActifs(r, d = new Date()) {
   const j = jourISO(d);
   return r.messages.filter(m => (!m.debut || m.debut <= j) && (!m.fin || m.fin >= j));
 }
+
+/* ---------- Sécurité ---------- */
+function compteurSecurite(r, d = new Date()) {
+  if (!r.accident) return null;
+  const jours = Math.max(0, numeroJour(d) - numeroJour(new Date(r.accident + 'T12:00')));
+  return { jours, suite: r.record && jours > r.record ? r.compteur + ', record battu' : r.record ? `${r.compteur}, record ${r.record}` : r.compteur };
+}
+function consigneDeLaSemaine(lignes, r, d = new Date()) {
+  const l = lignes.map(x => x.split('|').map(y => y.trim())).filter(x => x.length > 1);
+  return l.length ? l[(Math.floor((numeroJour(d) + 3) / 7) + r.decalageConsigne) % l.length] : null; // change le lundi
+}
+
+/* ---------- Équipe : anniversaires et ancienneté ---------- */
+function fetesDuJour(r, d = new Date()) {
+  const a = d.getFullYear(), bissextile = new Date(a, 1, 29).getMonth() === 1;
+  return r.equipe.filter(p => p.mois === d.getMonth() + 1 && (p.jour === d.getDate() || (p.jour === 29 && p.mois === 2 && !bissextile && d.getDate() === 28)))
+    .map(p => ({ ...p, ans: p.annee ? a - p.annee : 0 })).filter(p => p.type === 'anniversaire' || p.ans >= 0);
+}
+const enListe = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l.at(-1);
 
 /* ---------- Météo (Institut météorologique de Norvège) ---------- */
 async function lireMeteo(c) {

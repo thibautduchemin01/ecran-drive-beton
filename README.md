@@ -34,6 +34,7 @@ L'écran prend les nouveautés chaque nuit vers 4 h, ou tout de suite avec « Re
 |---|---|
 | Les blagues et anecdotes | `contenu/anecdotes.txt` |
 | Les infos Drive Béton (horaires, produits) | `contenu/infos-maison.txt` |
+| Les consignes de sécurité | `contenu/securite.txt` |
 | Les sources d'actualités | `contenu/sources-actus.txt` |
 | Le logo | déposer un fichier `logo.png` à la racine |
 
@@ -46,4 +47,6 @@ Le mode d'emploi est écrit en haut de chaque fichier.
 - **Météo** : prévisions de l'Institut météorologique de Norvège (MET Norway, CC BY 4.0), relues toutes les 30 minutes.
 - **Coulage** : repères simples. Précautions sous 5 °C, au-dessus de 30 °C, dès 0,2 mm de pluie par heure ou 40 km/h de vent. À éviter sous 0 °C, au-dessus de 35 °C, dès 1 mm par heure ou au-dessus de 60 km/h. Les seuils sont dans `commun.js`, fonction `avisCoulage`. Ils ne remplacent pas les règles du chantier.
 - **Photos** : tirage au sort chaque jour, sans répétition tant que tout le dossier n'est pas passé. Dix photos d'avance sont gardées en cas de dossier inaccessible.
+- **Sécurité** : le compteur s'affiche dès que la date du dernier accident est réglée dans la régie. La consigne change le lundi.
+- **Anniversaires** : saisis dans la régie, rangés dans le navigateur. Ne jamais écrire les noms de l'équipe dans ce dépôt, il est public.
 - **Sans internet** : l'écran continue avec les dernières données connues.

@@ -23,8 +23,8 @@ section{background:#fff;border-radius:8px;padding:22px 24px}
 p.aide,.aide{color:var(--gris);font-size:15px}
 .rang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .champ{display:grid;gap:6px;margin-top:14px}.champ>span,.duo label>span{font-weight:500}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.duo label{display:grid;gap:6px}
-input[type=text],input[type=date],input[type=time],textarea,select{font:inherit;width:100%;padding:10px 12px;border:1.5px solid #8E8B84;border-radius:6px;background:#fff;color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.duo label{display:grid;gap:6px;align-content:start}.trio{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+input[type=text],input[type=date],input[type=time],input[type=number],textarea,select{font:inherit;width:100%;padding:10px 12px;border:1.5px solid #8E8B84;border-radius:6px;background:#fff;color:inherit}
 textarea{min-height:84px;resize:vertical}
 input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--bleu);flex:none;margin:0}
 input[type=range]{width:100%;accent-color:var(--bleu)}
@@ -77,6 +77,29 @@ ol{padding-left:22px;display:grid;gap:6px}
     </section>
 
     <section>
+      <h2>Sécurité</h2>
+      <p id="secuEtat" class="aide" role="status"></p>
+      <div class="duo"><label><span>Date du dernier accident</span><input type="date" id="accident"></label><label><span>Record à battre (jours)</span><input type="number" min="0" max="20000" id="record"></label></div>
+      <label class="champ"><span>Ce que compte l'écran</span><select data-r="compteur"><option value="sans accident">Jours sans accident</option><option value="sans accident avec arrêt">Jours sans accident avec arrêt</option></select></label>
+      <div class="rang" style="margin-top:14px"><button id="declarer">Remettre le compteur à zéro</button><button id="masquerSecu" class="lien">Ne plus afficher le compteur</button></div>
+      <label class="coche" style="margin-top:14px"><input type="checkbox" data-r="consigne"> Afficher la consigne de la semaine</label>
+      <p class="aide" id="consigneTexte"></p>
+      <div class="rang" style="margin-top:10px"><button id="autreConsigne">Changer de consigne</button></div>
+    </section>
+
+    <section>
+      <h2>Anniversaires et ancienneté</h2>
+      <form id="fEquipe">
+        <label class="champ" style="margin-top:0"><span>Prénom</span><input type="text" id="ePrenom" maxlength="30" required></label>
+        <div class="duo"><label><span>Événement</span><select id="eType"><option value="anniversaire">Anniversaire</option><option value="arrivee">Arrivée dans l'entreprise</option></select></label>
+        <div class="trio"><label><span>Jour</span><input type="number" id="eJour" min="1" max="31" required></label><label><span>Mois</span><input type="number" id="eMois" min="1" max="12" required></label><label id="lAnnee" hidden><span>Année</span><input type="number" id="eAnnee" min="1950" max="2100"></label></div></div>
+        <button class="fort" style="margin-top:14px">Ajouter</button>
+      </form>
+      <p class="aide" style="margin-top:12px">Demandez l'accord de chacun avant de l'ajouter. Les noms restent sur cet ordinateur, et l'année de naissance n'est jamais demandée.</p>
+      <ul class="liste" id="equipe" style="margin-top:14px"></ul>
+    </section>
+
+    <section>
       <h2>Actualités</h2>
       <div id="themes"></div>
       <label class="coche"><input type="checkbox" data-r="infosMaison"> Infos Drive Béton (horaires, produits)</label>
@@ -97,6 +120,13 @@ ol{padding-left:22px;display:grid;gap:6px}
       <label class="champ" style="margin-top:0"><span>Centrale</span><select data-r="centrale"><option value="bretteville">Bretteville-l'Orgueilleuse</option><option value="vimoutiers">Vimoutiers</option></select></label>
       <label class="coche" style="margin-top:14px"><input type="checkbox" data-r="veille"> Mettre l'écran en noir la nuit</label>
       <div class="duo" style="margin-top:6px"><label><span>De</span><input type="time" data-r="veilleDebut"></label><label><span>À</span><input type="time" data-r="veilleFin"></label></div>
+    </section>
+
+    <section>
+      <h2>Sauvegarde</h2>
+      <p class="aide">Messages, anniversaires et réglages sont rangés dans ce navigateur. Gardez une copie en cas de changement d'ordinateur. Le dossier photos sera à choisir à nouveau.</p>
+      <div class="rang" style="margin-top:12px"><button id="sauver">Enregistrer une copie</button><button id="restaurer">Reprendre une copie</button><input type="file" id="fichier" accept=".json,application/json" hidden></div>
+      <p id="sauveEtat" class="aide" role="status"></p>
     </section>
 
     <section>
@@ -176,6 +206,66 @@ function listeMessages() {
 }
 listeMessages();
 
+/* Sécurité */
+let consignes = [];
+function etatSecu() {
+  const c = compteurSecurite(R);
+  $('accident').value = R.accident; $('accident').max = jourISO(); if (document.activeElement !== $('record')) $('record').value = R.record || '';
+  $('secuEtat').textContent = c ? `L'écran affiche : ${c.jours} jour${c.jours > 1 ? 's' : ''} ${c.suite}.` : "Indiquez la date du dernier accident pour lancer le compteur. En attendant, l'écran montre le prochain jour férié.";
+  $('declarer').hidden = $('masquerSecu').hidden = !c;
+  const k = consigneDeLaSemaine(consignes, R); $('consigneTexte').textContent = k ? `Cette semaine : « ${k[0]} »` : '';
+}
+$('accident').onchange = e => { if (e.target.value > jourISO()) e.target.value = jourISO(); poser({ accident: e.target.value }); etatSecu(); };
+$('record').onchange = e => { poser({ record: Math.max(0, Math.round(+e.target.value || 0)) }); etatSecu(); };
+document.querySelector('[data-r=compteur]').addEventListener('change', () => setTimeout(etatSecu, 50));
+$('declarer').onclick = () => {
+  const c = compteurSecurite(R);
+  if (!confirm(`Remettre le compteur à zéro aujourd'hui ? Il est à ${c.jours} jour${c.jours > 1 ? 's' : ''}.`)) return;
+  poser({ record: Math.max(R.record, c.jours), accident: jourISO() }); etatSecu();
+};
+$('masquerSecu').onclick = () => { poser({ accident: '' }); etatSecu(); };
+$('autreConsigne').onclick = () => { poser({ decalageConsigne: R.decalageConsigne + 1 }); etatSecu(); };
+lireLignes('contenu/securite.txt').then(l => { consignes = l; etatSecu(); }).catch(() => {});
+etatSecu();
+
+/* Équipe */
+$('eType').onchange = () => { const a = $('eType').value === 'arrivee'; $('lAnnee').hidden = !a; $('eAnnee').required = a; };
+$('eJour').oninput = $('eMois').oninput = () => $('eJour').setCustomValidity('');
+$('fEquipe').onsubmit = e => {
+  e.preventDefault();
+  const type = $('eType').value, jour = +$('eJour').value, mois = +$('eMois').value, annee = type === 'arrivee' ? +$('eAnnee').value : 0, prenom = $('ePrenom').value.trim();
+  if (!prenom) return;
+  if (jour > new Date(annee || 2024, mois, 0).getDate()) { $('eJour').setCustomValidity("Ce jour n'existe pas dans ce mois."); $('eJour').reportValidity(); return; }
+  poser({ equipe: [...R.equipe, { id: Date.now(), prenom, type, jour, mois, annee }] });
+  e.target.reset(); $('eType').onchange(); listeEquipe(); $('ePrenom').focus();
+};
+function listeEquipe() {
+  const n = new Date(), rang = p => (p.mois * 100 + p.jour - (n.getMonth() + 1) * 100 - n.getDate() + 1300) % 1300; // le plus proche d'abord
+  $('equipe').replaceChildren(...[...R.equipe].sort((a, b) => rang(a) - rang(b)).map(p => {
+    const li = el('li'), d = el('div'), j = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long' }).format(new Date(2024, p.mois - 1, p.jour, 12)).replace(/^1 /, '1er ');
+    d.append(el('b', p.prenom), el('span', p.type === 'arrivee' ? `Arrivée le ${j} ${p.annee}` : `Anniversaire le ${j}`, 'aide'));
+    const b = el('button', 'Retirer', 'lien'); b.setAttribute('aria-label', `Retirer ${p.prenom}`); b.onclick = () => { poser({ equipe: R.equipe.filter(x => x.id !== p.id) }); listeEquipe(); };
+    li.append(d, b); return li;
+  }));
+}
+listeEquipe();
+
+/* Sauvegarde */
+$('sauver').onclick = () => {
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(R, null, 1)], { type: 'application/json' })); a.download = `ecran-drive-beton-${jourISO()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('sauveEtat').textContent = 'Copie enregistrée dans vos téléchargements.';
+};
+$('restaurer').onclick = () => $('fichier').click();
+$('fichier').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text()), ok = Object.keys(DEFAUTS).filter(k => k in d && typeof d[k] === typeof DEFAUTS[k] && Array.isArray(d[k]) === Array.isArray(DEFAUTS[k]));
+    if (!ok.length) throw 0;
+    if (!confirm('Remplacer les réglages actuels par ceux de cette copie ?')) return;
+    poser(Object.fromEntries(ok.map(k => [k, d[k]]))); location.reload();
+  } catch { $('sauveEtat').textContent = "Ce fichier n'est pas une copie des réglages de l'écran."; }
+};
+
 /* Sources d'actualités */
 async function sources() {
   let cfg = [], etat = null;
@@ -206,7 +296,7 @@ $('ouvrir').onclick = async () => {
 };
 $('recharger').onclick = () => canal.postMessage({ type: 'recharger' });
 let vu = 0;
-canal.onmessage = ({ data }) => { if (data.type === 'vivant') { vu = Date.now(); majEtat(); } if (data.type === 'photos') etatPhotos(); if (data.type === 'reglages') { R = lireReglages(); listeMessages(); } };
+canal.onmessage = ({ data }) => { if (data.type === 'vivant') { vu = Date.now(); majEtat(); } if (data.type === 'photos') etatPhotos(); if (data.type === 'reglages') { R = lireReglages(); listeMessages(); listeEquipe(); etatSecu(); } };
 const majEtat = () => { const ok = Date.now() - vu < 70000; $('etat').className = 'etat' + (ok ? ' oui' : ''); $('etat').textContent = ok ? "L'écran est allumé" : 'Aucun écran ouvert'; $('recharger').disabled = !ok; };
 majEtat(); setInterval(majEtat, 5000);
 </script>

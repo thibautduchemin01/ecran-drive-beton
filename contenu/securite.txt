@@ -1,0 +1,28 @@
+# CONSIGNES DE SÉCURITÉ, une par semaine (elle change le lundi)
+#
+# Une par ligne :   Titre | Texte
+# Les lignes qui commencent par # sont ignorées.
+# Consignes générales, à faire relire par la personne chargée de la sécurité.
+
+Le béton frais brûle la peau | Gants étanches, bottes et manches longues. En cas de contact, rincez tout de suite et longtemps à l'eau claire, et retirez les vêtements imbibés.
+Une projection dans l'œil ? | Rincez à l'eau claire pendant au moins 15 minutes, et faites appeler le 15 ou le 112 pendant ce temps.
+Dans l'angle mort, vous n'existez pas | Si vous ne voyez pas le chauffeur dans son rétroviseur, il ne vous voit pas non plus.
+Marche arrière : un seul guide | Il reste visible du chauffeur et hors de la trajectoire. S'il disparaît, le camion s'arrête.
+Casque, gilet, chaussures, gants, lunettes | Cinq réflexes avant d'entrer sur le chantier, même pour deux minutes.
+Malaxeur à l'arrêt ne veut pas dire sans danger | Avant toute intervention : couper, condamner, vérifier. Personne n'entre tant que la machine peut redémarrer.
+La goulotte pince | On garde les mains loin des articulations quand on la déplie, et on la verrouille avant de rouler.
+Poussière de béton : on mouille, on aspire | La silice abîme les poumons. Pas de balayage à sec, et un masque adapté pour couper ou poncer.
+Regardez en l'air | Avant de déployer une pompe ou de lever une benne, repérez les lignes électriques et gardez au moins 3 mètres de distance, 5 mètres pour la très haute tension.
+Trois appuis pour monter et descendre | Deux pieds et une main, ou deux mains et un pied. On ne saute jamais de la cabine.
+Une échelle sert à monter, pas à travailler | Pour travailler en hauteur : plateforme, échafaudage ou nacelle.
+Le dos n'a pas de pièce de rechange | Pliez les jambes, gardez la charge près de vous. Trop lourd ? On se met à deux ou on prend un engin.
+Téléphone au volant : non | Un message attend. On s'arrête pour répondre, même sur le site.
+Ceinture bouclée, même sur 200 mètres | En camion comme en engin, elle vous garde dans la cabine si ça bascule.
+Un sol encombré fait tomber | Tuyaux, câbles, gravats : on range au fur et à mesure, pas en fin de journée.
+Éloignez-vous du bout du tuyau de pompe | Au démarrage et après un bouchon, il peut fouetter violemment. Personne dans la zone.
+Un presque-accident, ça se raconte | Le signaler aujourd'hui évite l'accident de demain. Parlez-en à votre responsable.
+Il gèle ce matin ? | Marches, passerelles et marchepieds glissent. On sale, on ralentit, on garde une main libre pour se tenir.
+Il fait chaud ? Buvez avant d'avoir soif | De l'eau souvent, des pauses à l'ombre, les gros efforts tôt le matin. Malaise ou confusion : appelez le 15.
+En cas d'accident | Protéger, alerter, secourir. Le 15 ou le 112 par téléphone, le 114 par SMS. Savez-vous où est la trousse de secours ?
+Personne sous une charge levée | Ni devant, ni derrière, ni dessous. Même pour une seconde.
+Le doute arrête le travail | Vous ne le sentez pas ? Stop. On en parle, puis on reprend.
