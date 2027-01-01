@@ -1,0 +1,27 @@
+{
+  "name": "ecran-drive-beton",
+  "productName": "Ecran Drive Beton",
+  "version": "1.0.0",
+  "description": "Écran d'affichage Drive Béton et sa régie",
+  "author": "Thibaut Duchemin",
+  "private": true,
+  "main": "principal.js",
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "fr.drivebeton.ecran",
+    "files": ["principal.js", "pont.js", "attente.html", "icone.ico"],
+    "win": { "target": "nsis", "icon": "icone.ico" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Écran Drive Béton",
+      "createDesktopShortcut": "always",
+      "artifactName": "Installer-Ecran-Drive-Beton.exe",
+      "installerLanguages": ["fr_FR"],
+      "language": "1036"
+    }
+  }
+}

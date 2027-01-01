@@ -126,13 +126,14 @@ ol{padding-left:22px;display:grid;gap:6px}
 
     <section>
       <h2>Sauvegarde</h2>
-      <p class="aide">Messages, anniversaires et réglages sont rangés dans ce navigateur. Gardez une copie en cas de changement d'ordinateur. Le dossier photos sera à choisir à nouveau.</p>
+      <p class="aide">Messages, anniversaires et réglages sont rangés sur cet ordinateur. Gardez une copie en cas de changement d'ordinateur. Le dossier photos sera à choisir à nouveau.</p>
       <div class="rang" style="margin-top:12px"><button id="sauver">Enregistrer une copie</button><button id="restaurer">Reprendre une copie</button><input type="file" id="fichier" accept=".json,application/json" hidden></div>
       <p id="sauveEtat" class="aide" role="status"></p>
     </section>
 
     <section>
-      <details><summary>Lancer l'écran au démarrage de l'ordinateur</summary>
+      <div id="appliReglages" hidden><h2>Application</h2><label class="coche"><input type="checkbox" id="demarrage"> Lancer l'écran au démarrage de Windows</label><p class="aide">Sur l'écran, Échap quitte le plein écran et F11 le remet. L'icône près de l'horloge de Windows rouvre la régie ou l'écran.</p></div>
+      <details id="sansAppli"><summary>Lancer l'écran au démarrage de l'ordinateur</summary>
         <ol>
           <li>Clic droit sur le Bureau, Nouveau, Raccourci.</li>
           <li>Collez cette ligne comme emplacement :<code id="cmd"></code><button id="copier">Copier la ligne</button></li>
@@ -311,6 +312,11 @@ $('ouvrir').onclick = async () => {
   open('index.html', 'ecran', o);
 };
 $('recharger').onclick = () => canal.postMessage({ type: 'recharger' });
+if (window.appli) { // ouverte dans l'application Windows
+  $('appliReglages').hidden = false; $('sansAppli').hidden = true;
+  appli.lireDemarrage().then(v => { $('demarrage').checked = v; });
+  $('demarrage').onchange = async e => { e.target.checked = await appli.reglerDemarrage(e.target.checked); };
+}
 let vu = 0;
 canal.onmessage = ({ data }) => { if (data.type === 'vivant') { vu = Date.now(); majEtat(); } if (data.type === 'photos') etatPhotos(); if (data.type === 'reglages') { R = lireReglages(); listeMessages(); listeEquipe(); etatSecu(); } };
 const majEtat = () => { const ok = Date.now() - vu < 70000; $('etat').className = 'etat' + (ok ? ' oui' : ''); $('etat').textContent = ok ? "L'écran est allumé" : 'Aucun écran ouvert'; $('recharger').disabled = !ok; };

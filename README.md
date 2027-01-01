@@ -7,6 +7,13 @@ L'écran d'affichage de Drive Béton, et la régie pour le piloter.
 | Régie (à ouvrir sur l'ordinateur) | `https://thibautduchemin01.github.io/ecran-drive-beton/regie.html` |
 | Écran (à mettre en plein écran sur la télé) | `https://thibautduchemin01.github.io/ecran-drive-beton/` |
 
+## Application Windows
+
+Installateur : https://github.com/thibautduchemin01/ecran-drive-beton/releases/latest/download/Installer-Ecran-Drive-Beton.exe
+
+L'application affiche le site ci-dessus dans ses propres fenêtres : toute modification faite ici y arrive toute seule, sans réinstaller.
+Son code est dans `application/`. Si ce dossier change, augmenter `version` dans `application/package.json` : GitHub fabrique un nouvel installateur, à réinstaller par-dessus l'ancien.
+
 ## Mise en ligne
 
 1. Sur GitHub, créer un dépôt **public** nommé `ecran-drive-beton`.

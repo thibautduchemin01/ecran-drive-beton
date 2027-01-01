@@ -1,0 +1,54 @@
+# Fabrique l'installateur Windows et le publie dans les « Releases ».
+# Ne tourne que si le dossier application/ change, ou à la main avec « Run workflow ».
+name: Fabriquer l'application Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'application/**'
+      - '.github/workflows/application.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: application
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Icône à partir du logo
+        run: magick ../logo.png -filter Lanczos -resize 256x256 -background white -gravity center -extent 256x256 -define icon:auto-resize=256,128,64,48,32,24,16 icone.ico
+      - name: Installer les outils
+        run: npm install --no-audit --no-fund
+      - name: Fabriquer l'installateur
+        run: npx electron-builder --win --x64 --publish never
+      - name: Installer et essayer
+        shell: pwsh
+        run: |
+          Start-Process dist\Installer-Ecran-Drive-Beton.exe -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Ecran Drive Beton.exe' | Select-Object -First 1
+          if (-not $exe) { throw "L'application ne s'est pas installée" }
+          Get-Process 'Ecran Drive Beton' -ErrorAction SilentlyContinue | Stop-Process -Force
+          Write-Host "Raccourci :" (Test-Path "$([Environment]::GetFolderPath('Desktop'))\Écran Drive Béton.lnk")
+          $p = Start-Process $exe.FullName -ArgumentList '--essai' -PassThru -RedirectStandardOutput essai.txt
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); throw "L'essai n'a pas répondu" }
+          $r = Get-Content essai.txt -Encoding utf8 | Where-Object { $_ -match '^ESSAI' }
+          Write-Host $r
+          if ($r -notmatch 'Régie Drive Béton') { throw "La régie ne s'est pas chargée" }
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          gh release view "$v" >/dev/null 2>&1 || gh release create "$v" --title "Écran Drive Béton $v" --notes "Téléchargez Installer-Ecran-Drive-Beton.exe et ouvrez-le."
+          gh release upload "$v" dist/Installer-Ecran-Drive-Beton.exe --clobber
