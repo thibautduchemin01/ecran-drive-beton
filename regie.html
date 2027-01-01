@@ -32,6 +32,8 @@ input[type=range]{width:100%;accent-color:var(--bleu)}
 button,.bouton{font:600 16px/1.2 Rubik,sans-serif;padding:12px 18px;border-radius:8px;border:2px solid var(--encre);background:#fff;color:var(--encre);cursor:pointer;text-decoration:none}
 button:hover{background:#F1F0ED}
 button.fort{background:var(--orange);border-color:var(--orange)}button.fort:hover{background:#FF8D3A}
+.liste .rang{flex:none;flex-wrap:nowrap}.liste .encours{background:#FFF1E6;box-shadow:0 0 0 8px #FFF1E6}
+button.neutre{color:var(--bleu)!important}
 button.lien{border:0;padding:6px 4px;color:var(--rouge);background:none;text-decoration:underline}
 :focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 .liste{list-style:none;padding:0;display:grid}
@@ -71,7 +73,7 @@ ol{padding-left:22px;display:grid;gap:6px}
         <label class="champ"><span>Texte</span><textarea id="mTexte" maxlength="400" placeholder="Rendez-vous au bureau, café offert."></textarea></label>
         <div class="duo"><label><span>À partir du</span><input type="date" id="mDebut"></label><label><span>Jusqu'au (inclus)</span><input type="date" id="mFin"></label></div>
         <label class="coche" style="margin:12px 0"><input type="checkbox" id="mPlein"> Afficher en grand, à la place de la photo</label>
-        <button class="fort">Afficher ce message</button>
+        <div class="rang"><button class="fort" id="mEnvoyer">Afficher ce message</button><button type="button" id="mAnnuler" hidden>Annuler</button></div>
       </form>
       <ul class="liste" id="messages" style="margin-top:18px"></ul>
     </section>
@@ -185,14 +187,26 @@ $('suivante').onclick = async () => { await photoDuJour({ suivante: true }); can
 etatPhotos(); setInterval(etatPhotos, 5000);
 
 /* Messages */
+let enModif = null; // identifiant du message en cours de modification
+function finModif() {
+  enModif = null; $('fMessage').reset(); $('mFin').setCustomValidity(''); $('mDebut').value = jourISO();
+  $('mEnvoyer').textContent = 'Afficher ce message'; $('mAnnuler').hidden = true;
+}
+function modifier(m) {
+  enModif = m.id;
+  $('mTitre').value = m.titre; $('mTexte').value = m.texte; $('mDebut').value = m.debut; $('mFin').value = m.fin; $('mPlein').checked = m.plein; $('mFin').setCustomValidity('');
+  $('mEnvoyer').textContent = 'Enregistrer les modifications'; $('mAnnuler').hidden = false;
+  listeMessages(); $('mTitre').scrollIntoView({ block: 'center' }); $('mTitre').focus();
+}
+$('mAnnuler').onclick = () => { finModif(); listeMessages(); };
 $('mDebut').value = jourISO();
 $('fMessage').onsubmit = e => {
   e.preventDefault();
-  const m = { id: Date.now(), titre: $('mTitre').value.trim(), texte: $('mTexte').value.trim(), debut: $('mDebut').value, fin: $('mFin').value, plein: $('mPlein').checked };
+  const m = { id: enModif || Date.now(), titre: $('mTitre').value.trim(), texte: $('mTexte').value.trim(), debut: $('mDebut').value, fin: $('mFin').value, plein: $('mPlein').checked };
   if (!m.titre) return;
   $('mFin').setCustomValidity('');
   if (m.debut && m.fin && m.fin < m.debut) { $('mFin').setCustomValidity('La date de fin est avant la date de début.'); $('mFin').reportValidity(); return; }
-  poser({ messages: [...R.messages, m] }); e.target.reset(); $('mDebut').value = jourISO(); listeMessages();
+  poser({ messages: enModif ? R.messages.map(x => x.id === m.id ? m : x) : [...R.messages, m] }); finModif(); listeMessages();
 };
 $('mFin').oninput = $('mDebut').oninput = () => $('mFin').setCustomValidity('');
 const court = d => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' }).format(new Date(d + 'T12:00'));
@@ -200,8 +214,10 @@ function listeMessages() {
   $('messages').replaceChildren(...R.messages.map(m => {
     const j = jourISO(), li = el('li'), d = el('div'), etat = m.fin && m.fin < j ? 'Terminé' : m.debut && m.debut > j ? `À partir du ${court(m.debut)}` : m.fin ? `Affiché jusqu'au ${court(m.fin)}` : "Affiché jusqu'à ce que vous le retiriez";
     d.append(el('b', m.titre), el('span', etat + (m.plein ? ', en grand' : ''), 'aide'));
-    const b = el('button', 'Retirer', 'lien'); b.setAttribute('aria-label', 'Retirer le message ' + m.titre); b.onclick = () => { poser({ messages: R.messages.filter(x => x.id !== m.id) }); listeMessages(); };
-    li.append(d, b); return li;
+    const b = el('button', 'Retirer', 'lien'); b.setAttribute('aria-label', 'Retirer le message ' + m.titre); b.onclick = () => { poser({ messages: R.messages.filter(x => x.id !== m.id) }); if (enModif === m.id) finModif(); listeMessages(); };
+    const c = el('button', 'Modifier', 'lien neutre'); c.setAttribute('aria-label', 'Modifier le message ' + m.titre); c.onclick = () => modifier(m);
+    const g = el('div', null, 'rang'); g.append(c, b); if (enModif === m.id) li.className = 'encours';
+    li.append(d, g); return li;
   }));
 }
 listeMessages();
